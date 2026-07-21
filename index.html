@@ -1,108 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaidik Sule - Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="vaidik sule — founder & builder" />
+  <title>vaidik sule</title>
+  <style>
+    :root {
+      --bg: #f2f2f2;
+      --text: #111;
+      --muted: #888;
+      --rule: #ddd;
+      --link: #0000ee;
+      --link-hover: #0000cc;
+      --max: 700px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      text-transform: lowercase;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 64px 24px 80px;
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .intro {
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .portrait {
+      float: right;
+      width: 220px;
+      height: 300px;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 4px;
+      margin: 0 0 20px 36px;
+      display: block;
+      background: #e5e5e5;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+
+    .intro p {
+      margin-bottom: 2.75em;
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0.5em;
+    }
+
+    .projects {
+      clear: both;
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+      margin-bottom: 28px;
+    }
+
+    .project {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .project-title {
+      margin-bottom: 0.35em;
+      font-weight: 400;
+    }
+
+    .project-title a {
+      font-weight: 700;
+    }
+
+    .status {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .contact {
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 40px 18px 64px;
+      }
+
+      .portrait {
+        float: none;
+        width: 180px;
+        height: 240px;
+        margin: 0 0 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div id="desktop-navbar">
-            <div class="logo">Vaidik-Sule</div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-        <div id="mobile-navbar">
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </header>
+  <main>
+    <section class="intro">
+      <img
+        class="portrait"
+        src="./assets/profile-pic.png"
+        alt="vaidik sule"
+        width="220"
+        height="300"
+      />
+      <h1>i'm vaidik sule</h1>
+      <p>i grew up in indore, india, and spend most of my time building products people can actually use.</p>
+      <p>i love building tech products.</p>
+      <p>here are a few things i've built:</p>
+    </section>
 
-    <div class="all-sections">
-        <section class="home-section" id="home">
-            <div class="hero-home">
-                <img src="./assets/profile-pic.png" alt="Profile Pic">
-                <div class="name">
-                    <h2>Vaidik Sule</h2>
-                    <h4>Frontend Developer</h4>
-                </div>
-                <div class="btn-container">
-                    <button class="btn-2" onclick="window.open('./assets/resume-example.pdf', '_blank')">Download CV</button>
-                    <button class="btn-1" onclick="location.href='#contact'">Hire Me</button>
-                    
-                </div>
-            </div>
-        </section>
-    
-        <section class="projects-section" id="projects">
-            <div class="hero-projects">
-                <div id='project-1' class="project-box">
-                    <img src="./assets/project-1.png" alt="">
-                    <div class="btn-container">
-                        <button class="project-btn-1">Git Hub</button>
-                        <button class="project-btn-2">Live Demo</button>
-                    </div>
-                </div>
-                <div id='project-2' class="project-box">
-                    <img src="./assets/project-2.png" alt="">
-                    <div class="btn-container">
-                        <button class="project-btn-1">Git Hub</button>
-                        <button class="project-btn-2">Live Demo</button>
-                    </div>
-                </div>
-                <div id='project-3' class="project-box">
-                    <img src="./assets/project-3.png" alt="">
-                    <div class="btn-container">
-                        <button class="project-btn-1">Git Hub</button>
-                        <button class="project-btn-2">Live Demo</button>
-                    </div>
-                </div>
-                <div id='project-4' class="project-box">
-                    <img src="./assets/project-1.png" alt="">
-                    <div class="btn-container">
-                        <button class="project-btn-1">Git Hub</button>
-                        <button class="project-btn-2">Live Demo</button>
-                    </div>
-                </div>
-                <div id='project-5' class="project-box">
-                    <img src="./assets/project-2.png" alt="">
-                    <div class="btn-container">
-                        <button class="project-btn-1">Git Hub</button>
-                        <button class="project-btn-2">Live Demo</button>
-                    </div>
-                </div>
-                <div id='project-6' class="project-box">
-                    <img src="./assets/project-3.png" alt="">
-                    <div class="btn-container">
-                        <button class="project-btn-1">Git Hub</button>
-                        <button class="project-btn-2">Live Demo</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    
-        <section class="about-section" id="about">
-            <div class="hero-about">
-                about
-            </div>
-        </section>
-    
-        <section class="contact-section" id="contact">
-            <div class="hero-contact">
-                contact
-            </div>
-        </section>
-    </div>
-    <script src="script.js"></script>
+    <section class="projects" aria-label="projects">
+      <article class="project">
+        <p class="project-title">
+          <a href="https://lazur.app" target="_blank" rel="noopener noreferrer">lazur</a>
+          · founder &amp; ceo <span class="status">(latest)</span>
+        </p>
+        <p>
+          a desktop dictation app for mac that lets you speak naturally instead of typing.
+          hold a shortcut, talk, and your words appear in any app.
+        </p>
+      </article>
+
+      <article class="project">
+        <p class="project-title">
+          <a href="https://bentomint.dev" target="_blank" rel="noopener noreferrer">bentomint</a>
+          · founder &amp; dev
+        </p>
+        <p>
+          a chrome extension that helps you create promotion-ready, aesthetic screenshots
+          in one click — with clean layouts, padding, and frames.
+        </p>
+      </article>
+
+      <article class="project">
+        <p class="project-title">
+          <a href="https://getsentimate.com" target="_blank" rel="noopener noreferrer">getsentimate</a>
+          · founder &amp; dev
+        </p>
+        <p>
+          an ai-powered tool for youtube creators that analyzes comments, summarizes audience
+          sentiment, and surfaces topics, trends, and toxicity in under a minute.
+        </p>
+      </article>
+
+      <article class="project">
+        <p class="project-title">
+          <a href="https://www.roastthepage.com" target="_blank" rel="noopener noreferrer">roastthepage.com</a>
+          · founder &amp; dev
+        </p>
+        <p>
+          an ai landing page auditor that screenshots your page, scores conversion across
+          key dimensions, and gives specific fixes in about a minute.
+        </p>
+      </article>
+    </section>
+
+    <p class="contact">
+      if you wanna reach out, dm me on
+      <a href="https://www.linkedin.com/in/vaidiksule" target="_blank" rel="noopener noreferrer">linkedin</a>
+      |
+      <a href="https://github.com/vaidiksule" target="_blank" rel="noopener noreferrer">github</a>
+      :)
+    </p>
+  </main>
 </body>
 </html>
