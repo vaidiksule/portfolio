@@ -12,7 +12,6 @@
       --muted: #888;
       --rule: #ddd;
       --link: #0000ee;
-      --link-hover: #0000cc;
       --max: 700px;
     }
 
@@ -121,16 +120,60 @@
       padding-top: 20px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 700px) {
       body {
-        padding: 40px 18px 64px;
+        padding: 48px 20px 64px;
       }
 
       .portrait {
-        float: none;
-        width: 180px;
-        height: 240px;
-        margin: 0 0 24px;
+        width: 160px;
+        height: 220px;
+        margin: 0 0 16px 20px;
+      }
+
+      .intro p {
+        margin-bottom: 1.75em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 32px 16px 56px;
+        font-size: 15px;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+        margin-bottom: 1rem;
+      }
+
+      .portrait {
+        width: 112px;
+        height: 150px;
+        margin: 0 0 12px 14px;
+        border-radius: 3px;
+      }
+
+      .intro p {
+        margin-bottom: 1.35em;
+      }
+
+      .intro p:last-child {
+        margin-bottom: 0.25em;
+      }
+
+      .projects {
+        padding-top: 16px;
+        margin-bottom: 20px;
+      }
+
+      .project {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+      }
+
+      .contact {
+        padding-top: 16px;
       }
     }
   </style>
@@ -147,7 +190,7 @@
       />
       <h1>i'm vaidik sule</h1>
       <p>i grew up in indore, india, and spend most of my time building products people can actually use.</p>
-      <p>i love building tech products.</p>
+      <p>i love building tech products and making music.</p>
       <p>here are a few things i've built:</p>
     </section>
 
@@ -158,19 +201,8 @@
           · founder &amp; ceo <span class="status">(latest)</span>
         </p>
         <p>
-          a desktop dictation app for mac that lets you speak naturally instead of typing.
-          hold a shortcut, talk, and your words appear in any app.
-        </p>
-      </article>
-
-      <article class="project">
-        <p class="project-title">
-          <a href="https://bentomint.dev" target="_blank" rel="noopener noreferrer">bentomint</a>
-          · founder &amp; dev
-        </p>
-        <p>
-          a chrome extension that helps you create promotion-ready, aesthetic screenshots
-          in one click — with clean layouts, padding, and frames.
+          helps people write faster by turning speech into polished text —
+          so you can think out loud and keep working without breaking flow.
         </p>
       </article>
 
@@ -180,19 +212,30 @@
           · founder &amp; dev
         </p>
         <p>
-          an ai-powered tool for youtube creators that analyzes comments, summarizes audience
-          sentiment, and surfaces topics, trends, and toxicity in under a minute.
+          helps youtube creators understand their audience in minutes instead of
+          scrolling through thousands of comments — so they know what fans love, hate, and want next.
+        </p>
+      </article>
+
+      <article class="project">
+        <p class="project-title">
+          <a href="https://bentomint.dev" target="_blank" rel="noopener noreferrer">bentomint</a>
+          · founder
+        </p>
+        <p>
+          helps creators and builders turn boring screenshots into clean, share-ready visuals —
+          so their products look better everywhere they post.
         </p>
       </article>
 
       <article class="project">
         <p class="project-title">
           <a href="https://www.roastthepage.com" target="_blank" rel="noopener noreferrer">roastthepage.com</a>
-          · founder &amp; dev
+          · founder
         </p>
         <p>
-          an ai landing page auditor that screenshots your page, scores conversion across
-          key dimensions, and gives specific fixes in about a minute.
+          helps founders find what's killing conversions on their landing page —
+          and get clear fixes fast, before they waste more money on traffic that doesn't convert.
         </p>
       </article>
     </section>
