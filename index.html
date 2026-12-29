@@ -27,7 +27,7 @@
   <p>right now that's <a class="u" href="https://lazur.app">lazur</a>, an ai friend that lives by your cursor.</p>
   <p>i'm <b>21</b>, still in college, running <b>3</b> businesses. when i'm not building, i'm making music.</p>
   <p class="sub">i write about building things in <a class="u" href="/newsletter">my newsletter</a>.</p>
-  <a class="btn" style="margin-top:14px" href="mailto:vaidiksule@gmail.com?subject=add%20me%20to%20your%20newsletter">subscribe by email</a>
+  <form class="signup" novalidate><input type="email" name="email" placeholder="you@example.com" aria-label="your email" autocomplete="email" required /><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><button type="submit">subscribe</button><p class="msg" role="status"></p></form>
   <ul class="social">
     <li><a href="https://x.com/VaidikSule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.200 1h2.300L9.500 6.750 15.400 15h-4.600L7.150 9.950 2.950 15H.65l5.350-6.150L.35 1h4.700l3.300 4.600L12.200 1Zm-.8 12.500h1.250L4.450 2.300H3.100l8.300 11.200Z"/></svg>x</a></li>
     <li><a href="https://www.linkedin.com/in/vaidiksule"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm.7 6.200v7h2.300v-7H2.700Zm1.150-3.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600ZM6.500 6.200v7h2.300V9.500c0-1 .4-1.600 1.250-1.600.8 0 1.150.6 1.150 1.600v3.700h2.300V9.100c0-2-1.050-3.050-2.500-3.050-1.150 0-1.850.6-2.200 1.200V6.200H6.500Z"/></svg>linkedin</a></li>
@@ -108,6 +108,7 @@
   </section>
 </main>
 </div>
+<script src="./signup.js"></script>
 <script>
   // live local time in indore
   const clock = document.getElementById('clock');

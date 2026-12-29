@@ -161,3 +161,18 @@ dt { color: var(--soft); }
   .nav nav { gap: 11px; font-size: 14px; }
   .nav .btn { padding: 7px 11px; }
 }
+
+/* newsletter signup */
+.signup { position: relative; display: flex; flex-wrap: wrap; margin-top: 14px; max-width: 420px; padding: 5px; border: 1px solid #d6d6d6; border-radius: 12px; background: #fff; }
+.signup:focus-within { border-color: var(--ink); }
+.signup input[type=email] { flex: 1; min-width: 0; padding: 8px 10px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; }
+.signup input::placeholder { color: #767676; }
+.signup button { padding: 8px 14px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.signup button:hover { background: #333; }
+.signup button:disabled { opacity: .6; cursor: default; }
+.signup button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.signup .hp { position: absolute; left: -9999px; }
+.signup .msg { position: absolute; top: 100%; left: 2px; margin: 4px 0 0; font-size: 13px; color: #b00020; }
+.signup.bad { margin-bottom: 26px; border-color: #b00020; }
+.joined { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; }
+.joined svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }

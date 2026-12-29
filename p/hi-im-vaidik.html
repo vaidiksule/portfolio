@@ -19,7 +19,7 @@
 <body>
 <header class="nav"><div>
   <a class="who" href="/"><img src="../assets/avatar.jpg" alt="home" width="32" height="32" /><span>vaidik sule</span></a>
-  <nav><a href="/projects">projects</a><a href="/newsletter" aria-current="page">newsletter</a><a href="/tweets">tweets</a><a class="btn" href="mailto:vaidiksule@gmail.com?subject=add%20me%20to%20your%20newsletter">subscribe</a></nav>
+  <nav><a href="/projects">projects</a><a href="/newsletter" aria-current="page">newsletter</a><a href="/tweets">tweets</a><a class="btn" href="/newsletter#subscribe">subscribe</a></nav>
 </div></header>
 <main class="inner">
 <article>
@@ -39,8 +39,9 @@
 <p>i'm 21 now, and still that same curious kid. just with a bigger screen.</p>
 </div>
 </article>
-<div class="card cta"><h2>get the next one</h2><p>send me one email and i'll add you to the list.</p><a class="btn" href="mailto:vaidiksule@gmail.com?subject=add%20me%20to%20your%20newsletter">subscribe by email</a></div>
+<div class="card cta" id="subscribe"><h2>get the next one</h2><p>what i'm building, what broke, and what i learned. straight to your inbox.</p><form class="signup" novalidate><input type="email" name="email" placeholder="you@example.com" aria-label="your email" autocomplete="email" required /><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><button type="submit">subscribe</button><p class="msg" role="status"></p></form></div>
 <a class="back" href="/newsletter">← all issues</a>
 </main>
+<script src="../signup.js"></script>
 </body>
 </html>
