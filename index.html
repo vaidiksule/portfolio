@@ -1,281 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="vaidik sule — founder & builder" />
-  <title>vaidik sule</title>
-  <style>
-    :root {
-      --bg: #f2f2f2;
-      --text: #111;
-      --muted: #888;
-      --rule: #ddd;
-      --link: #0000ee;
-      --max: 700px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      text-transform: lowercase;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      padding: 64px 24px 80px;
-    }
-
-    main {
-      max-width: var(--max);
-      margin: 0 auto;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .intro {
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .portrait {
-      float: right;
-      width: 220px;
-      height: 300px;
-      object-fit: cover;
-      object-position: center 18%;
-      border-radius: 4px;
-      margin: 0 0 20px 36px;
-      display: block;
-      background: #e5e5e5;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 1.25rem;
-    }
-
-    .intro p {
-      margin-bottom: 2.75em;
-    }
-
-    .intro p:last-child {
-      margin-bottom: 0.5em;
-    }
-
-    .projects {
-      clear: both;
-      border-top: 1px solid var(--rule);
-      padding-top: 20px;
-      margin-bottom: 28px;
-    }
-
-    .project {
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .project:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .project-title {
-      margin-bottom: 0.35em;
-      font-weight: 400;
-    }
-
-    .project-title a {
-      font-weight: 700;
-    }
-
-    .project-badge {
-      display: inline-block;
-      margin-left: 0.35em;
-      line-height: 0;
-      vertical-align: middle;
-      text-decoration: none;
-    }
-
-    .project-badge img {
-      height: 20px;
-      width: auto;
-      max-width: 100%;
-      vertical-align: middle;
-    }
-
-    .status {
-      font-style: italic;
-      color: var(--muted);
-    }
-
-    .contact {
-      border-top: 1px solid var(--rule);
-      padding-top: 20px;
-    }
-
-    @media (max-width: 700px) {
-      body {
-        padding: 48px 20px 64px;
-      }
-
-      .portrait {
-        width: 160px;
-        height: 220px;
-        margin: 0 0 16px 20px;
-      }
-
-      .intro p {
-        margin-bottom: 1.75em;
-      }
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 32px 16px 56px;
-        font-size: 15px;
-      }
-
-      h1 {
-        font-size: 1.45rem;
-        margin-bottom: 1rem;
-      }
-
-      .portrait {
-        width: 112px;
-        height: 150px;
-        margin: 0 0 12px 14px;
-        border-radius: 3px;
-      }
-
-      .intro p {
-        margin-bottom: 1.35em;
-      }
-
-      .intro p:last-child {
-        margin-bottom: 0.25em;
-      }
-
-      .projects {
-        padding-top: 16px;
-        margin-bottom: 20px;
-      }
-
-      .project {
-        padding-bottom: 16px;
-        margin-bottom: 16px;
-      }
-
-      .contact {
-        padding-top: 16px;
-      }
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vaidik sule</title>
+<meta name="description" content="vaidik sule, founder of lazur. i build software products from indore, india, and make music." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://vaidik.tech/" />
+<link rel="icon" href="./favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaidik.tech/" />
+<meta property="og:title" content="vaidik sule" />
+<meta property="og:description" content="founder of lazur. i build software products from indore, india, and make music." />
+<meta property="og:image" content="https://vaidik.tech/assets/profile.jpg" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <main>
-    <section class="intro">
-      <img
-        class="portrait"
-        src="./assets/profile-pic.png"
-        alt="vaidik sule"
-        width="220"
-        height="300"
-      />
-      <h1>i'm vaidik sule</h1>
-      <p>i grew up in indore, india, and spend most of my time building products people can actually use.</p>
-      <p>i love building tech products and making music.</p>
-      <p>here are a few things i've built:</p>
-    </section>
+<div class="page">
+<header class="me">
+  <img class="avatar" src="./assets/avatar.jpg" alt="vaidik sule" width="84" height="84" />
+  <h1>vaidik sule</h1>
+  <p>i grew up in indore, india, and i build products people can actually use.</p>
+  <p>right now that's <a class="u" href="https://lazur.app">lazur</a>, an ai friend that lives by your cursor.</p>
+  <p>i'm <b>21</b>, still in college, running <b>3</b> businesses. when i'm not building, i'm making music.</p>
+  <p class="sub">i write about building things in <a class="u" href="./newsletter.html">my newsletter</a>.</p>
+  <a class="btn" style="margin-top:14px" href="mailto:vaidiksule@gmail.com?subject=add%20me%20to%20your%20newsletter">subscribe by email</a>
+  <ul class="social">
+    <li><a href="https://x.com/VaidikSule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.200 1h2.300L9.500 6.750 15.400 15h-4.600L7.150 9.950 2.950 15H.65l5.350-6.150L.35 1h4.700l3.300 4.600L12.200 1Zm-.8 12.500h1.250L4.450 2.300H3.100l8.300 11.200Z"/></svg>x</a></li>
+    <li><a href="https://www.linkedin.com/in/vaidiksule"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm.7 6.200v7h2.300v-7H2.700Zm1.150-3.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600ZM6.500 6.200v7h2.300V9.500c0-1 .4-1.600 1.250-1.600.8 0 1.150.6 1.150 1.600v3.700h2.300V9.100c0-2-1.050-3.050-2.500-3.050-1.150 0-1.850.6-2.200 1.200V6.200H6.500Z"/></svg>linkedin</a></li>
+    <li><a href="https://github.com/vaidiksule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.55-.17.55-.38 0-.19-.01-.82-.01-1.490-2.010.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.080.58 1.230.82.72 1.210 1.870.87 2.330.66.07-.52.28-.87.51-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82.64-.18 1.320-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8Z"/></svg>github</a></li>
+    <li><a href="mailto:vaidiksule@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 2.500h13A1.500 1.500 0 0 1 16 4v.3L8 9 0 4.300V4a1.500 1.500 0 0 1 1.500-1.500ZM0 6v6a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 16 12V6l-8 4.700L0 6Z"/></svg>email</a></li>
+  </ul>
+</header>
 
-    <section class="projects" aria-label="projects">
-      <article class="project">
-        <p class="project-title">
-          <a href="https://lazur.app" target="_blank" rel="noopener noreferrer">lazur</a>
-          · founder &amp; ceo <span class="status">(latest)</span>
-        </p>
-        <p>
-          helps people write faster by turning speech into polished text -
-          so you can think out loud and keep working without breaking flow.
-        </p>
-      </article>
+<main class="feed">
+  <section aria-labelledby="film">
+    <div class="head"><h2 id="film">what i'm building</h2><a href="https://lazur.app">lazur.app →</a></div>
+    <video controls playsinline preload="metadata" src="./assets/lazur-film.mp4" poster="./assets/lazur-film.jpg" aria-label="lazur launch film"></video>
+  </section>
 
-      <article class="project">
-        <p class="project-title">
-          <a href="https://amisearchable.cc" target="_blank" rel="noopener noreferrer">amisearchable</a>
-          · founder
-          <a class="project-badge" href="https://amisearchable.cc/report/amisearchable.cc" target="_blank" rel="noopener noreferrer">
-            <img src="https://amisearchable.cc/badge/amisearchable.cc?v=12&amp;show=ready%2Cscore%2Cage&amp;overall=1" alt="AI Searchable — AI crawler access badge for amisearchable.cc">
-          </a>
-        </p>
-        <p>
-          a readme badge that shows whether ai search can reach your site —
-          so you don't re-check robots.txt after every deploy.
-        </p>
-      </article>
+  <section aria-labelledby="biz">
+    <div class="head"><h2 id="biz">my businesses</h2><span>3</span></div>
+    <div class="two">
+      <article class="card wide"><div class="top"><svg class="logo" viewBox="0 0 500 500" aria-hidden="true"><rect class="tile" width="500" height="500" rx="110"/><path fill="#fff" d="M129 109L209 109L223 113L229 122L229 190L290 190L304 193L308 198L312 205L312 271L375 271L385 274L392 281L394 289L395 373L393 381L390 388L382 394L368 395L360 392L353 385L351 376L351 314L312 314L311 381L305 392L297 396L291 396L277 392L271 385L269 380L269 233L229 233L229 381L223 391L212 396L200 395L189 385L188 375L188 151L148 151L148 379L144 388L133 395L117 394L107 383L106 374L105 129L107 121L113 114L119 110ZM380 109L389 115L394 125L394 214L391 224L385 230L378 233L367 233L357 228L351 218L351 128L355 117L361 111L369 109ZM298 109L305 113L311 121L312 128L311 137L307 146L302 149L294 152L286 152L277 148L270 140L268 131L269 122L274 115L281 110Z"/></svg><div><h3><a class="cover" href="https://lazur.app">lazur</a></h3><span class="role">founder &amp; ceo</span></div></div><p>an ai assistant for mac. hold a key and talk: it sees your screen, does the task, shows you how, or types what you say.</p></article>
+      <article class="card "><div class="top"><svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><rect class="tile" width="96" height="96" rx="21"/><g transform="translate(5.760 3.450) scale(1.320)"><path fill="#fff" fill-rule="evenodd" d="M2 44c6 .5 9-3 9.500-9C12.800 21.500 21.500 12 34.500 12c9.300 0 16.400 6 18 14.800L62 31l-9.300 4.400C51.500 47.500 42.500 55.500 30 55.500 16.500 55.500 6.500 51.500 2 44ZM45.500 20.100a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400Z"/><path fill="#171717" d="M18 45C16.500 31.500 25 22.500 40.500 22.500 42 37 34 46.500 21.500 47c3.500-5.500 8-10.300 12.800-14C28 35.500 22.500 39.800 18 45Z"/></g></svg><div><h3><a class="cover" href="https://bentomint.dev">bentomint</a></h3><span class="role">founder · waitlist open</span></div></div><p>gets your app on youtube. we find small youtubers who fit, agree the price, and see the video through.</p><p class="note">there is also a <a class="u" href="https://bentomint.dev/screenshots">chrome extension for screenshots</a>.</p></article>
+      <article class="card "><div class="top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect class="tile" width="48" height="48" rx="10.500"/><g transform="translate(24 24) scale(.185)" fill="#fff"><path d="M-6-6V-46A40 40 0 1 0-46-6Z"/><path d="M-6-6V-46A40 40 0 1 0-46-6Z" transform="rotate(90)" fill="#9a9a9a"/><path d="M-6-6V-46A40 40 0 1 0-46-6Z" transform="rotate(180)"/><path d="M-6-6V-46A40 40 0 1 0-46-6Z" transform="rotate(270)"/></g></svg><div><h3><a class="cover" href="https://petal.vaidik.tech">petal &amp; verse</a></h3><span class="role">founder</span></div></div><p>a stamp card that lives in whatsapp, for cafes, restaurants and salons. customers scan a qr, collect stamps, and come back.</p></article>
+    </div>
+  </section>
 
-      <article class="project">
-        <p class="project-title">
-          <a href="https://getsentimate.com" target="_blank" rel="noopener noreferrer">getsentimate</a>
-          · founder &amp; dev
-        </p>
-        <p>
-          helps youtube creators understand their audience in minutes instead of
-          scrolling through thousands of comments - so they know what fans love, hate, and want next.
-        </p>
-      </article>
+  <section aria-labelledby="proj">
+    <div class="head"><h2 id="proj">projects</h2><a href="./projects.html">all 26 →</a></div>
+    <div class="minis"><a class="proj" href="https://getsentimate.com"><span class="pic"><img src="./assets/projects/getsentimate.webp" alt="" width="960" height="600" loading="lazy" /></span><span class="ph"><b>getsentimate</b><span></span></span></a><a class="proj" href="https://www.roastthepage.com"><span class="pic"><img src="./assets/projects/roastthepage.webp" alt="" width="960" height="600" loading="lazy" /></span><span class="ph"><b>roastthepage</b><span></span></span></a><a class="proj" href="https://amisearchable.cc"><span class="pic"><img src="./assets/projects/amisearchable.webp" alt="" width="960" height="600" loading="lazy" /></span><span class="ph"><b>amisearchable</b><span>2026</span></span></a><a class="proj" href="https://github.com/vaidiksule/finfluence"><span class="pic"><img src="./assets/projects/finfluence.webp" alt="" width="960" height="600" loading="lazy" /></span><span class="ph"><b>finfluence</b><span>2026</span></span></a><a class="proj" href="https://github.com/vaidiksule/focal_ai"><span class="pic"><img src="./assets/projects/focal.webp" alt="" width="960" height="600" loading="lazy" /></span><span class="ph"><b>focal ai</b><span>2025</span></span></a><a class="proj" href="https://job-sphere-gules.vercel.app"><span class="pic"><img src="./assets/projects/jobsphere.webp" alt="" width="960" height="600" loading="lazy" /></span><span class="ph"><b>jobsphere</b><span>2026</span></span></a></div>
+    <a class="more" href="./projects.html">see all 26 projects <span>→</span></a>
+  </section>
 
-      <article class="project">
-        <p class="project-title">
-          <a href="https://bentomint.dev" target="_blank" rel="noopener noreferrer">bentomint</a>
-          · founder
-        </p>
-        <p>
-          helps creators and builders turn boring screenshots into clean, share-ready visuals -
-          so their products look better everywhere they post.
-        </p>
-      </article>
+  <section aria-labelledby="git">
+    <div class="head"><h2 id="git">355 contributions in the last year</h2><a href="https://github.com/vaidiksule">github →</a></div>
+    <div class="card git"><svg viewBox="0 0 686 106" role="img" aria-label="355 github contributions in the last year"><g font-size="9.500" fill="#737373" font-family="inherit"><text x="13" y="9">jan</text><text x="65" y="9">feb</text><text x="117" y="9">mar</text><text x="182" y="9">apr</text><text x="234" y="9">may</text><text x="299" y="9">jun</text><text x="351" y="9">jul</text><text x="403" y="9">aug</text><text x="468" y="9">sep</text><text x="520" y="9">oct</text><text x="572" y="9">nov</text><text x="637" y="9">dec</text></g><rect x="0" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="0" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="0" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="0" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="0" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="0" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="0" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="13" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="26" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="26" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="26" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="26" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="26" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="26" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="26" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="39" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="52" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="52" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="52" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="52" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="52" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="52" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="52" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="65" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="65" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="65" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="65" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="65" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="65" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="65" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="78" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="78" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="78" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="78" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="78" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="78" y="83" width="10" height="10" rx="2" fill="#4d4d4d"/><rect x="78" y="96" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="91" y="18" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="91" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="91" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="91" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="91" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="91" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="91" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="104" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="117" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="130" y="18" width="10" height="10" rx="2" fill="#111"/><rect x="130" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="130" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="130" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="130" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="130" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="130" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="143" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="156" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="169" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="182" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="182" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="182" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="182" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="182" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="182" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="182" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="195" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="208" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="221" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="234" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="247" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="260" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="273" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="273" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="273" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="273" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="273" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="273" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="273" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="286" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="286" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="286" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="286" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="286" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="286" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="286" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="299" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="299" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="299" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="299" y="57" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="299" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="299" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="299" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="312" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="312" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="312" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="312" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="312" y="70" width="10" height="10" rx="2" fill="#4d4d4d"/><rect x="312" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="312" y="96" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="325" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="325" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="325" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="325" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="325" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="325" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="325" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="338" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="338" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="338" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="338" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="338" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="338" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="338" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="351" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="351" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="351" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="351" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="351" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="351" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="351" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="364" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="364" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="364" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="364" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="364" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="364" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="364" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="377" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="377" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="377" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="377" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="377" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="377" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="377" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="390" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="390" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="390" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="390" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="390" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="390" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="390" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="403" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="403" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="403" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="403" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="403" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="403" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="403" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="416" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="429" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="442" y="18" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="442" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="442" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="442" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="442" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="442" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="442" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="455" y="96" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="468" y="18" width="10" height="10" rx="2" fill="#111"/><rect x="468" y="31" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="468" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="468" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="468" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="468" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="468" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="481" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="494" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="494" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="494" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="494" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="494" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="494" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="494" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="507" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="507" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="507" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="507" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="507" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="507" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="507" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="520" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="533" y="18" width="10" height="10" rx="2" fill="#4d4d4d"/><rect x="533" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="533" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="533" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="533" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="533" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="533" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="546" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="546" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="546" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="546" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="546" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="546" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="546" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="559" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="559" y="31" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="559" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="559" y="57" width="10" height="10" rx="2" fill="#111"/><rect x="559" y="70" width="10" height="10" rx="2" fill="#111"/><rect x="559" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="559" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="572" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="572" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="572" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="572" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="572" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="572" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="572" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="585" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="585" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="585" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="585" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="585" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="585" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="585" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="598" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="598" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="598" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="598" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="598" y="70" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="598" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="598" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="611" y="18" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="611" y="31" width="10" height="10" rx="2" fill="#4d4d4d"/><rect x="611" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="611" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="611" y="70" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="611" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="611" y="96" width="10" height="10" rx="2" fill="#8a8a8a"/><rect x="624" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="624" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="624" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="624" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="624" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="624" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="624" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="637" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="637" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="637" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="637" y="57" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="637" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="637" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="637" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="650" y="18" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="650" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="650" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="650" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="650" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="650" y="83" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="650" y="96" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="663" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="663" y="31" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="663" y="44" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="663" y="57" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="663" y="70" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="663" y="83" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="663" y="96" width="10" height="10" rx="2" fill="#ebebeb"/><rect x="676" y="18" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="676" y="31" width="10" height="10" rx="2" fill="#bdbdbd"/><rect x="676" y="44" width="10" height="10" rx="2" fill="#bdbdbd"/></svg></div>
+  </section>
 
-      <article class="project">
-        <p class="project-title">
-          <a href="https://www.roastthepage.com" target="_blank" rel="noopener noreferrer">roastthepage.com</a>
-          · founder
-        </p>
-        <p>
-          helps founders find what's killing conversions on their landing page -
-          and get clear fixes fast, before they waste more money on traffic that doesn't convert.
-        </p>
-      </article>
-    </section>
+  <section aria-labelledby="news">
+    <div class="head"><h2 id="news">newsletter</h2><a href="./newsletter.html">all issues →</a></div>
+    <ul class="rows posts"><li><a href="./p/hi-im-vaidik.html"><time>29 dec</time><span>hi, i'm vaidik</span></a></li></ul>
+  </section>
 
-    <p class="contact">
-      if you wanna reach out, dm me on
-      <a href="https://www.linkedin.com/in/vaidiksule" target="_blank" rel="noopener noreferrer">linkedin</a>
-      |
-      <a href="https://github.com/vaidiksule" target="_blank" rel="noopener noreferrer">github</a>
-      :)
-    </p>
-  </main>
+  <section aria-labelledby="posts">
+    <div class="head"><h2 id="posts">tweets</h2><a href="./tweets.html">all tweets →</a></div>
+    <ul class="rows posts">
+      <li><a href="https://x.com/VaidikSule/status/2137827417817514490"><time>29 dec</time><span>how much would you pay a youtuber to promote your product?</span></a></li>
+      <li><a href="https://x.com/VaidikSule/status/2137301392809455915"><time>28 dec</time><span>idk how you guys work but what i do is...</span></a></li>
+      <li><a href="https://x.com/VaidikSule/status/2136434763703738590"><time>25 dec</time><span>this is me, staring at a camera like i'm trying to figure out how it works</span></a></li>
+    </ul>
+  </section>
+
+  <section class="two" aria-label="now">
+    <div class="card place">
+      <span class="role">now in</span>
+      <p class="big">indore, india</p>
+      <span class="role" id="clock">gmt+5:30</span>
+      <img src="./assets/globe.svg" alt="globe with a pin on indore" width="420" height="420" />
+    </div>
+    <div class="card goals">
+      <h2>2027 goals</h2>
+      <ul><li>work on my physique</li><li>meditate every day</li><li>travel to one foreign country</li></ul>
+      <p class="note">i said it <a class="u" href="https://x.com/VaidikSule/status/2136093865350406397">in public</a>, so now i have to do it.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="about">
+    <div class="head"><h2 id="about">about me</h2></div>
+    <div class="story">
+      <div>
+        <p>i've always been the curious one. i could never leave something alone until i knew how it worked.</p>
+        <p>in 9th grade i found python and game development, and something clicked: i could build fixes for my own everyday problems, with code and an arduino on my desk.</p>
+        <p>that habit never left. it grew into real products, like a tool for youtubers and one for podcast hosts. each one taught me something, and all of them led to lazur.</p>
+      </div>
+      <img src="./assets/profile.jpg" alt="vaidik smiling by a lake at dusk" width="531" height="723" />
+    </div>
+    <dl>
+      <dt>studying</dt><dd>b.tech in computer science, class of 2027</dd>
+      <dt>into</dt><dd>ai, product design, desktop software, developer tools</dd>
+      <dt>off screen</dt><dd>music and art</dd>
+    </dl>
+  </section>
+</main>
+</div>
+<script>
+  // live local time in indore
+  const clock = document.getElementById('clock');
+  const tick = () => {
+    clock.textContent = new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', weekday: 'long', hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  };
+  tick();
+  setInterval(tick, 10000);
+</script>
 </body>
 </html>
