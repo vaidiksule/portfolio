@@ -210,3 +210,6 @@ dt { color: var(--soft); }
 .loved-by[hidden] { display: none; }
 .loved-by svg { fill: #e0245e; }
 .loved-by i { font-style: normal; }
+.meta a { display: inline-flex; align-items: center; gap: 10px; }
+.meta a + span { margin-left: -5px; }
+.meta a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
