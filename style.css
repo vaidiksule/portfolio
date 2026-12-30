@@ -206,3 +206,7 @@ dt { color: var(--soft); }
 .like p { margin: 0; }
 .count { display: inline-flex; align-items: center; gap: 6px; }
 .like [hidden], .count[hidden] { display: none; }
+.loved-by { display: inline-flex; vertical-align: top; align-items: center; gap: 5px; margin-left: 10px; white-space: nowrap; }
+.loved-by[hidden] { display: none; }
+.loved-by svg { fill: #e0245e; }
+.loved-by i { font-style: normal; }

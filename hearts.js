@@ -1,8 +1,24 @@
 // anonymous hearts on the letters. the total lives in a small cloudflare worker;
 // this browser only remembers that it already tapped.
 const HEARTS_URL = 'https://vaidik-hearts.vaidiksule.workers.dev';
-const SHOW_FROM = 10; // hide the number until a letter has this many
+const SHOW_FROM = 3; // hide the number until a letter has this many
 
+// newsletter page: "12 people loved this" next to the date
+(() => {
+  const spots = document.querySelectorAll('.loved-by[data-letter]');
+  if (!spots.length) return;
+  fetch(HEARTS_URL).then((r) => r.json()).then((rows) => {
+    const by = Object.fromEntries(rows.map((r) => [r.letter, r.hearts]));
+    spots.forEach((el) => {
+      const n = by[el.dataset.letter] || 0;
+      if (n < SHOW_FROM) return;
+      el.querySelector('i').textContent = n.toLocaleString('en') + (n === 1 ? ' person' : ' people') + ' loved this';
+      el.hidden = false;
+    });
+  }).catch(() => {});
+})();
+
+// letter page: the button
 (() => {
   const box = document.querySelector('.like');
   if (!box) return;
