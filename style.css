@@ -176,3 +176,33 @@ dt { color: var(--soft); }
 .signup.bad { margin-bottom: 26px; border-color: #b00020; }
 .joined { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; }
 .joined svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+
+/* newsletter page: list on the left, signup stays on the right */
+.duo { width: min(1080px, 100% - 48px); margin: 0 auto; padding: 64px 0 80px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 64px; align-items: start; }
+.duo .cta { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 32px; margin: 0; }
+.duo h1 { margin: 0 0 12px; font-size: 38px; line-height: 1.15; }
+.duo .issues { grid-column: 1; }
+@media (max-width: 860px) {
+  .duo { display: block; padding-top: 40px; }
+  .duo .cta { position: relative; top: 0; margin-top: 26px; }
+  .duo .cta .signup { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .duo { width: calc(100% - 40px); }
+  .duo h1 { font-size: 30px; }
+  .duo .issue { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; margin-top: 32px; }
+  .duo .issue h2 { font-size: 17px; }
+}
+
+/* hearts */
+.like { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 40px; }
+.like button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border: 1px solid #d6d6d6; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.like button:hover { border-color: var(--ink); }
+.like button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.like svg, .count svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.like.on button { border-color: #f3b6c8; background: #fff5f8; cursor: default; }
+.like.on svg { fill: #e0245e; stroke: #e0245e; }
+.like i, .count i { font-style: normal; }
+.like p { margin: 0; }
+.count { display: inline-flex; align-items: center; gap: 6px; }
+.like [hidden], .count[hidden] { display: none; }
