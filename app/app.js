@@ -11,9 +11,10 @@ const ICON = {
   tick: '<path d="M5 12.500 10 17.500 19.500 7"/>',
   play: '<path d="M7 5v14l12-7z"/>', mail: '<path d="M3 6h18v12H3zM3.500 6.500 12 13l8.500-6.500"/>',
   move: '<path d="M3 9v6M6 6.500v11M18 6.500v11M21 9v6M6 12h12"/>', moon: '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
-  now: '<path d="M4 11.500 12 5l8 6.500V20H4z"/>', money: '<path d="M4 19V13h5v6M9.500 19V9h5v10M15 19V5h5v14"/>',
+  now: '<path d="M4 11.5 12 5l8 6.500V20H4z"/>', year: '<path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/>',
   products: '<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>',
-  content: '<path d="M3 5.500h18v13H3zM10 9v6l5-3z"/>', life: '<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/>',
+  people: '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.5-4 3-6 6.500-6s6 2 6.500 6M15.500 5.300a3.500 3.500 0 0 1 0 6.400M18 14.200c2 .8 3.200 2.600 3.500 5.300"/>',
+  goals: '<path d="M5 21V4h13l-2.500 4.500L18 13H5"/>', down: '<path d="M6 9.500 12 15l6-5.500"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>',
 };
 const icon = (n) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>'; return t.content.firstChild; };
 function el(tag, props = {}, ...kids) {
@@ -77,60 +78,102 @@ function press(b, on, then) { b.setAttribute('aria-pressed', on); b.addEventList
 const check = (label, on, then) => press(el('button', { class: 'check', type: 'button' }, el('i', {}, icon('tick')), el('span', {}, label)), !!on, then);
 const field = (value, name, then, more = {}) => el('input', { value, 'aria-label': name, placeholder: more.placeholder || name, maxlength: 120, autocomplete: 'off', oninput: (e) => then(e.target.value), ...more });
 
-// a list you can tick, and rewrite when you press edit
-function listCard(title, items, name, id) {
-  const on = editing === id;
-  const count = side(sum(items.map((x) => x.d)) + ' of ' + items.length);
-  const btn = el('button', { type: 'button', onclick: () => { if (on) { for (let i = items.length; i--;) if (!items[i].t.trim()) items.splice(i, 1); save(name); } editing = on ? null : id; draw(); } }, on ? 'done' : 'edit');
+// ---- a list you can tick, and rewrite when you press edit. folded ones open with a tap
+const open = new Set();
+const track = (done, all) => { const i = el('i'); i.style.width = (all ? (done / all) * 100 : 0) + '%'; return el('div', { class: 'bar', 'aria-hidden': 'true' }, i); };
+const done = (items) => sum(items.map((x) => x.d));
+function listCard(title, items, name, id, fold = false) {
+  const on = editing === id, shown = !fold || on || open.has(id);
+  const count = side(done(items) + ' of ' + items.length), line = track(done(items), items.length);
+  const again = () => { count.textContent = done(items) + ' of ' + items.length; line.firstChild.style.width = (done(items) / items.length) * 100 + '%'; };
+  const edit = el('button', { type: 'button', class: 'link', onclick: () => { if (on) { for (let i = items.length; i--;) if (!items[i].t.trim()) items.splice(i, 1); save(name); } editing = on ? null : id; draw(); } }, on ? 'done' : 'edit');
+  const top = fold
+    ? el('button', { type: 'button', class: 'fold', 'aria-expanded': String(shown), onclick: () => { open.has(id) ? open.delete(id) : open.add(id); editing = null; draw(); } }, el('h2', {}, title), count, icon('down'))
+    : head(title, el('div', { class: 'both' }, count, edit));
+  if (!shown) return card(top, line);
   const rows = on
-    ? items.map((x, i) => el('div', { class: 'edit' }, field(x.t, 'goal', (v) => { x.t = v; save(name); }), el('button', { type: 'button', 'aria-label': 'remove ' + x.t, onclick: () => { items.splice(i, 1); save(name); draw(); } }, '×')))
-    : items.map((x) => check(x.t || 'empty, press edit', x.d, (v) => { x.d = v; count.textContent = sum(items.map((y) => y.d)) + ' of ' + items.length; save(name); }));
-  return card(head(title, btn), !on && el('p', { class: 'soft' }, count), ...rows,
-    on && el('button', { class: 'btn line', type: 'button', onclick: () => { items.push({ t: '', d: false }); draw(); [...document.querySelectorAll('.edit input')].pop()?.focus(); } }, 'add one'));
-}
-function yearGrid(a, ai, an, b, bi, bn) {
-  const g = el('div', { class: 'year' }), w = week();
-  MONTHS.forEach((m, i) => {
-    g.append(el('span', {}, m));
-    for (let k = 0; k < 4; k++) {
-      const n = i * 4 + k, half = (key, ic, word) => press(el('button', { type: 'button', 'aria-label': `${word}, ${m} week ${k + 1}` }, icon(ic)), !!S[key][n], (v) => { S[key][n] = v ? 1 : 0; save(key); });
-      g.append(el('div', { class: 'pair' + (n === w ? ' now' : '') }, half(a, ai, an), half(b, bi, bn)));
-    }
-  });
-  return [el('p', { class: 'key' }, el('span', {}, icon(ai), an), el('span', {}, icon(bi), bn)), g];
-}
-const STEPS = ['idea', 'made', 'shown', 'used'];
-function product(i) {
-  const p = S.products[i];
-  return el('section', { class: 'card prod' }, head(String(i + 1), side('by ' + day(due(i)))),
-    field(p.n, 'name of product ' + (i + 1), (v) => { p.n = v; save('products'); }, { placeholder: 'what is it called?', maxlength: 80 }),
-    field(p.u, 'link of product ' + (i + 1), (v) => { v = v.trim(); p.u = !v || /^https?:/i.test(v) ? v.replace(/^http:/i, 'https:') : 'https://' + v; save('products'); }, { placeholder: 'link, when it is live', type: 'url', inputmode: 'url', autocapitalize: 'none', maxlength: 300 }),
-    el('div', { class: 'steps' }, STEPS.map((s, k) => press(el('button', { type: 'button' }, s), !!p.s[k], (v) => { p.s[k] = v ? 1 : 0; save('products'); }))));
+    ? items.map((x, i) => el('div', { class: 'edit' }, field(x.t, 'goal', (v) => { x.t = v; save(name); }), el('button', { type: 'button', 'aria-label': 'remove ' + x.t, onclick: () => { items.splice(i, 1); save(name); draw(); } }, icon('x'))))
+    : items.filter((x) => x.t).map((x) => check(x.t, x.d, (v) => { x.d = v; again(); save(name); }));
+  if (!on && !rows.length) rows.push(el('p', { class: 'soft none' }, 'nothing here yet. press edit to add one.'));
+  return card(top, fold && line, el('div', { class: 'rows' }, rows),
+    on && el('button', { class: 'btn line', type: 'button', onclick: () => { items.push({ t: '', d: false }); draw(); [...document.querySelectorAll('.edit input')].pop()?.focus(); } }, 'add one'),
+    fold && el('div', { class: 'foot' }, edit));
 }
 
-// ---- pages
+// ---- the four weekly things
+const WEEKLY = { moved: ['move', 'moved 3 times', 'moved'], video: ['play', 'video is up', 'videos'], letter: ['mail', 'letter is sent', 'letters'], slept: ['moon', 'slept well', 'slept'] };
+let which = 'moved', openProduct = null;
+const setWeek = (k, n, v) => { S[k][n] = v ? 1 : 0; save(k); };
+
+function yearCard() {
+  const w = week(), keys = Object.keys(WEEKLY);
+  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'what to show' }, keys.map((k) => { const b = el('button', { type: 'button', 'aria-pressed': String(k === which), onclick: () => { which = k; draw(); } }, icon(WEEKLY[k][0]), el('b', {}, String(sum(S[k]))), WEEKLY[k][2]); return b; }));
+  const count = side(`${sum(S[which])} of 48`);
+  const grid = el('div', { class: 'grid' }, MONTHS.map((m, i) => el('div', { class: 'mon' + (i === today().getMonth() ? ' cur' : '') }, el('span', {}, m), [0, 1, 2, 3].map((k) => {
+    const n = i * 4 + k;
+    return press(el('button', { type: 'button', class: n === w ? 'now' : '', 'aria-label': `${WEEKLY[which][1]}, ${m} week ${k + 1}` }, String(k + 1)), !!S[which][n], (v) => { setWeek(which, n, v); count.textContent = `${sum(S[which])} of 48`; seg.children[keys.indexOf(which)].querySelector('b').textContent = sum(S[which]); });
+  }))));
+  return [seg, card(head(WEEKLY[which][1], count), grid)];
+}
+
+// ---- products
+const STEPS = ['idea', 'made', 'shown', 'used'];
+const nextProduct = () => { const d = today(), t = new Date(2027, d.getMonth(), d.getDate()); for (let i = 0; i < 26; i++) if (due(i) >= t && !S.products[i].s[2]) return i; return 25; };
+const daysTo = (i) => { const d = today(), n = Math.round((due(i) - new Date(2027, d.getMonth(), d.getDate())) / 86400000); return n < 0 ? 'was due ' + day(due(i)) : n === 0 ? 'due today' : n === 1 ? 'due tomorrow' : `${n} days left`; };
+function productForm(i, after) {
+  const p = S.products[i];
+  return [field(p.n, 'name of product ' + (i + 1), (v) => { p.n = v; save('products'); after?.(); }, { placeholder: 'what is it called?', maxlength: 80, class: 'full' }),
+    field(p.u, 'link of product ' + (i + 1), (v) => { v = v.trim(); p.u = !v || /^https?:/i.test(v) ? v.replace(/^http:/i, 'https:') : 'https://' + v; save('products'); }, { placeholder: 'link, when it is live', type: 'url', inputmode: 'url', autocapitalize: 'none', maxlength: 300, class: 'full' }),
+    el('div', { class: 'steps' }, STEPS.map((s, k) => press(el('button', { type: 'button' }, s), !!p.s[k], (v) => { p.s[k] = v ? 1 : 0; save('products'); after?.(); })))];
+}
+function productRow(i) {
+  const p = S.products[i], on = openProduct === i;
+  const name = el('b', {}), bars = el('span', { class: 'bars', 'aria-hidden': 'true' });
+  const paint = () => { name.textContent = p.n || 'product ' + (i + 1); name.className = p.n ? '' : 'none'; bars.replaceChildren(...p.s.map((x) => el('i', { class: x ? 'on' : '' }))); };
+  paint();
+  return el('div', { class: 'prow' + (on ? ' open' : '') },
+    el('button', { type: 'button', class: 'phead', 'aria-expanded': String(on), onclick: () => { openProduct = on ? null : i; draw(); } }, el('span', { class: 'no' }, String(i + 1)), el('span', { class: 'mid' }, name, el('small', {}, day(due(i)))), bars),
+    on && el('div', { class: 'pform' }, productForm(i, paint)));
+}
+
+function followRow(f) {
+  const p = el('span', { class: 'soft' }), line = track(0, 1);
+  const paint = () => { const x = f.g.find((g) => f.c < g), top = x || f.g[f.g.length - 1]; p.textContent = x ? 'next: ' + x.toLocaleString('en') : 'all done'; line.firstChild.style.width = Math.min(100, (f.c / top) * 100) + '%'; };
+  paint();
+  return el('div', { class: 'follow' }, el('div', {}, el('b', {}, f.n), p, line), field(f.c || '', f.n + ' followers', (v) => { f.c = parseInt(v.replace(/\D/g, ''), 10) || 0; paint(); save('follow'); }, { placeholder: '0', inputmode: 'numeric', maxlength: 11 }));
+}
+function ladderCard() {
+  const at = S.ladder.findIndex((x) => !x.d), on = editing === 'ladder';
+  if (on) return listCard('the money ladder', S.ladder, 'ladder', 'ladder');
+  const edit = el('button', { type: 'button', class: 'link', onclick: () => { editing = 'ladder'; draw(); } }, 'edit');
+  return card(head('the money ladder', el('div', { class: 'both' }, side(done(S.ladder) + ' of ' + S.ladder.length), edit)),
+    el('div', { class: 'lad' }, S.ladder.map((x, i) => press(el('button', { type: 'button', class: i === at ? 'next' : '' }, el('i', {}, icon('tick')), el('span', {}, x.t), i === at && el('small', {}, 'next')), !!x.d, (v) => { x.d = v; save('ladder'); draw(); }))));
+}
+
+// ---- pages, from the one used most to the one used least
 const PAGES = {
   now: ['this week', () => {
-    const d = today(), n = Math.round((new Date(2027, d.getMonth(), d.getDate()) - new Date(2027, 0, 1)) / 86400000) + 1, w = week(), m = d.getMonth();
-    const early = new Date() < new Date(2027, 0, 1);
-    const flag = (k, t) => check(t, S[k][w], (v) => { S[k][w] = v ? 1 : 0; save(k); });
-    const bar = el('i'); bar.style.width = (early ? 0 : n / 3.65) + '%';
-    const next = Math.max(0, Array.from({ length: 26 }, (_, i) => i).findIndex((i) => due(i) >= new Date(2027, m, d.getDate())));
-    return [card(head('$10M and healthy', side(early ? 'starts tomorrow' : `day ${n} of 365`)), el('div', { class: 'bar' }, bar)),
-      card(head(`${MONTHS[m]}, week ${w % 4 + 1}`), flag('moved', 'moved 3 times'), flag('video', 'video is up'), flag('letter', 'letter is sent'), flag('slept', 'slept well')),
-      product(next),
-      card(head('one good thing this month'), field(S.months[m], 'one good thing in ' + MONTHS[m], (v) => { S.months[m] = v; save('months'); }, { placeholder: 'write it here', maxlength: 200, class: 'full' }))];
+    const d = today(), n = Math.round((new Date(2027, d.getMonth(), d.getDate()) - new Date(2027, 0, 1)) / 86400000) + 1, w = week(), m = d.getMonth(), i = nextProduct();
+    const left = el('p', {}), dots = el('div', { class: 'dots', 'aria-hidden': 'true' });
+    const paint = () => { const k = Object.keys(WEEKLY).filter((x) => S[x][w]).length; left.textContent = k === 4 ? 'all 4 done. good week.' : `${k} of 4 done`; dots.replaceChildren(...[0, 1, 2, 3].map((x) => el('i', { class: x < k ? 'on' : '' }))); };
+    paint();
+    const pd = S.products[i];
+    return [el('section', { class: 'hero' }, el('div', {}, el('small', {}, `${MONTHS[m]}, week ${w % 4 + 1}`), left), el('div', { class: 'right' }, el('small', {}, `day ${n} of 365`), dots)),
+      el('div', { class: 'tiles' }, Object.entries(WEEKLY).map(([k, [ic, t]]) => press(el('button', { type: 'button', class: 'tile' }, icon(ic), el('span', {}, t), el('i', {}, icon('tick'))), !!S[k][w], (v) => { setWeek(k, w, v); paint(); }))),
+      card(head(pd.n ? 'next product' : 'next product: ' + (i + 1), side(daysTo(i))), productForm(i)),
+      card(head('one good thing in ' + MONTHS[m]), field(S.months[m], 'one good thing in ' + MONTHS[m], (v) => { S.months[m] = v; save('months'); }, { placeholder: 'write it here', maxlength: 200, class: 'full' }))];
   }],
-  money: ['money', () => [listCard('the ladder', S.ladder, 'ladder', 'ladder'),
-    card(head('money made so far', side('only you see this')), field(S.cash, 'money made so far', (v) => { S.cash = v; save('cash'); }, { placeholder: '$0', maxlength: 40, class: 'full' })),
-    ...S.biz.map((b, i) => listCard(b.n, b.items, 'biz', 'biz' + i))]],
-  products: ['26 products', () => [el('p', { class: 'soft' }, 'one every two weeks. small is fine.'), ...S.products.map((_, i) => product(i))]],
-  content: ['content', () => [card(head('one video, one letter a week'), ...yearGrid('video', 'play', 'video is up', 'letter', 'mail', 'letter is sent')),
-    card(head('people who follow along'), ...S.follow.map((f) => { const next = f.g.find((g) => f.c < g); const p = el('span', { class: 'soft' }, next ? 'next: ' + next.toLocaleString('en') : 'all done'); return el('div', { class: 'follow' }, el('b', {}, f.n), p, field(f.c || '', f.n + ' followers', (v) => { f.c = parseInt(v.replace(/\D/g, ''), 10) || 0; const x = f.g.find((g) => f.c < g); p.textContent = x ? 'next: ' + x.toLocaleString('en') : 'all done'; save('follow'); }, { placeholder: '0', inputmode: 'numeric', maxlength: 11 })); })),
-    listCard('brand deals', S.deals, 'deals', 'deals')]],
-  life: ['health and life', () => [card(head('each week'), ...yearGrid('moved', 'move', 'moved 3 times', 'slept', 'moon', 'slept well')),
-    listCard("things i'll remember", S.life, 'life', 'life'),
-    card(head('one good thing each month'), ...MONTHS.map((m, i) => el('div', { class: 'month' }, el('span', {}, m), field(S.months[i], 'one good thing in ' + m, (v) => { S.months[i] = v; save('months'); }, { placeholder: ' ', maxlength: 200 }))))]],
+  year: ['my year', () => [...yearCard(),
+    card(head('one good thing each month'), el('div', {}, MONTHS.map((m, i) => el('div', { class: 'month' }, el('span', {}, m), field(S.months[i], 'one good thing in ' + m, (v) => { S.months[i] = v; save('months'); }, { placeholder: i <= today().getMonth() ? 'write it here' : ' ', maxlength: 200 })))))]],
+  products: ['26 products', () => {
+    const c = (k) => String(sum(S.products.map((p) => p.s[k])));
+    return [el('div', { class: 'four' }, STEPS.map((s, k) => el('div', {}, el('b', {}, c(k)), s))), el('section', { class: 'card flush' }, S.products.map((_, i) => productRow(i)))];
+  }],
+  people: ['people', () => [card(head('followers', side('once a week is enough')), S.follow.map(followRow)), listCard('brand deals', S.deals, 'deals', 'deals')]],
+  goals: ['big goals', () => [listCard("things i'll remember", S.life, 'life', 'life'),
+    ...S.biz.map((b, i) => listCard(b.n, b.items, 'biz', 'biz' + i, true)),
+    ladderCard(),
+    card(head('money made so far', side('only you see this')), field(S.cash, 'money made so far', (v) => { S.cash = v; save('cash'); }, { placeholder: '$0', maxlength: 40, class: 'full' }))]],
   settings: ['settings', () => {
     const names = { money: 'the money ladder', business: 'steps for each business', products: '26 products', content: 'videos, letters and followers', health: 'moving and sleep', life: "things i'll remember", months: 'one good thing each month' };
     const msg = el('p', { class: 'msg', role: 'status' });
@@ -148,8 +191,8 @@ const PAGES = {
   }],
 };
 function draw() { $('#title').textContent = PAGES[tab][0]; $('#view').replaceChildren(...PAGES[tab][1]()); document.querySelectorAll('#tabs button').forEach((b) => (b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); }
-function go(t) { tab = t; editing = null; draw(); scrollTo(0, 0); }
-for (const t of ['now', 'money', 'products', 'content', 'life']) $('#tabs').append(el('button', { type: 'button', 'data-tab': t, onclick: () => go(t) }, icon(t), t === 'now' ? 'this week' : t));
+function go(t) { tab = t; editing = openProduct = null; if (t === 'products') openProduct = nextProduct(); draw(); scrollTo(0, 0); }
+for (const t of ['now', 'year', 'products', 'people', 'goals']) $('#tabs').append(el('button', { type: 'button', 'data-tab': t, onclick: () => go(t) }, icon(t), { now: 'this week', goals: 'big goals' }[t] || t));
 $('#gear').addEventListener('click', () => go(tab === 'settings' ? 'now' : 'settings'));
 
 function gate() {
