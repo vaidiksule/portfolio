@@ -213,7 +213,7 @@ $('#login-form').addEventListener('submit', async (e) => {
   b.disabled = false;
 });
 addEventListener('online', () => sync(true));
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty.size) sync(); } else sync(true); });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty.size) sync(); } else { sync(true); navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {}); } });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
 navigator.storage?.persist?.().catch(() => {});
 gate();
