@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>my 2027</title>
+<meta name="robots" content="noindex" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#ffffff" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://vaidik-goals.vaidiksule.workers.dev; base-uri 'none'; form-action 'self'" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="2027" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+<main id="login" hidden>
+  <img src="../assets/avatar.jpg" alt="" width="64" height="64" />
+  <h1>my 2027</h1>
+  <form id="login-form">
+    <label>username<input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
+    <label>password<input name="password" type="password" autocomplete="current-password" required /></label>
+    <button class="btn">log in</button>
+    <p class="msg" role="alert"></p>
+  </form>
+</main>
+<div id="app" hidden>
+  <header><h1 id="title"></h1><span id="sync" role="status"></span><button id="gear" aria-label="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></header>
+  <main id="view"></main>
+  <nav id="tabs" aria-label="pages"></nav>
+</div>
+<noscript>this app needs javascript.</noscript>
+<script src="./app.js"></script>
+</body>
+</html>
