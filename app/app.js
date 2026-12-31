@@ -56,6 +56,7 @@ async function sync(pull = false) {
     if (pull) {
       const { state } = await call('/state');
       const typing = document.activeElement?.matches('#view input');
+      weeks52(state);
       if (!dirty.size && !typing && JSON.stringify(state) !== JSON.stringify(S)) { S = state; store.set('state', S); draw(); }
     }
     say(dirty.size ? 'saving' : 'saved');
@@ -67,7 +68,14 @@ async function sync(pull = false) {
 
 // ---- pieces
 const today = () => { const n = new Date(); return n < new Date(2027, 0, 1) ? new Date(2027, 0, 1) : n > new Date(2027, 11, 31, 23) ? new Date(2027, 11, 31) : n; };
-const week = () => { const d = today(); return d.getMonth() * 4 + Math.min(3, Math.floor((d.getDate() - 1) / 7)); };
+// 52 weeks, monday to sunday. week 1 starts on 4 january, and the days before it count for week 1
+const monday = (n) => new Date(2027, 0, 4 + n * 7);
+const week = () => { const d = today(); return Math.min(51, Math.max(0, Math.floor(Math.round((new Date(2027, d.getMonth(), d.getDate()) - monday(0)) / 86400000) / 7))); };
+const WEEKS = MONTHS.map((_, m) => Array.from({ length: 52 }, (_, n) => n).filter((n) => monday(n).getMonth() === m));
+const dates = (n) => { const a = monday(n), b = new Date(2027, 0, 10 + n * 7); return (a.getMonth() === b.getMonth() ? a.getDate() : day(a)) + ' to ' + day(b); };
+// older saves had 4 weeks a month (48). move each tick to the same week of its month
+function weeks52(s) { for (const k of ['video', 'letter', 'moved', 'slept']) if (s?.[k]?.length === 48) { const a = Array(52).fill(0); s[k].forEach((x, i) => { if (x) a[WEEKS[i >> 2][i % 4]] = 1; }); s[k] = a; } return s; }
+weeks52(S);
 const due = (i) => new Date(2027, 0, 14 + i * 14);
 const day = (d) => d.getDate() + ' ' + MONTHS[d.getMonth()];
 const sum = (a) => a.reduce((x, y) => x + (y ? 1 : 0), 0);
@@ -108,12 +116,11 @@ const setWeek = (k, n, v) => { S[k][n] = v ? 1 : 0; save(k); };
 function yearCard() {
   const w = week(), keys = Object.keys(WEEKLY);
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'what to show' }, keys.map((k) => { const b = el('button', { type: 'button', 'aria-pressed': String(k === which), onclick: () => { which = k; draw(); } }, icon(WEEKLY[k][0]), el('b', {}, String(sum(S[k]))), WEEKLY[k][2]); return b; }));
-  const count = side(`${sum(S[which])} of 48`);
-  const grid = el('div', { class: 'grid' }, MONTHS.map((m, i) => el('div', { class: 'mon' + (i === today().getMonth() ? ' cur' : '') }, el('span', {}, m), [0, 1, 2, 3].map((k) => {
-    const n = i * 4 + k;
-    return press(el('button', { type: 'button', class: n === w ? 'now' : '', 'aria-label': `${WEEKLY[which][1]}, ${m} week ${k + 1}` }, String(k + 1)), !!S[which][n], (v) => { setWeek(which, n, v); count.textContent = `${sum(S[which])} of 48`; seg.children[keys.indexOf(which)].querySelector('b').textContent = sum(S[which]); });
+  const count = side(`${sum(S[which])} of 52`);
+  const grid = el('div', { class: 'grid' }, MONTHS.map((m, i) => el('div', { class: 'mon' + (i === today().getMonth() ? ' cur' : '') }, el('span', {}, m), WEEKS[i].map((n) => {
+    return press(el('button', { type: 'button', class: n === w ? 'now' : '', 'aria-label': `${WEEKLY[which][1]}, week ${n + 1}, ${dates(n)}` }, String(n + 1)), !!S[which][n], (v) => { setWeek(which, n, v); count.textContent = `${sum(S[which])} of 52`; seg.children[keys.indexOf(which)].querySelector('b').textContent = sum(S[which]); });
   }))));
-  return [seg, card(head(WEEKLY[which][1], count), grid)];
+  return [seg, card(head(WEEKLY[which][1], count), el('p', { class: 'soft hint' }, 'each box is one week, monday to sunday.'), grid)];
 }
 
 // ---- products
@@ -158,7 +165,7 @@ const PAGES = {
     const paint = () => { const k = Object.keys(WEEKLY).filter((x) => S[x][w]).length; left.textContent = k === 4 ? 'all 4 done. good week.' : `${k} of 4 done`; dots.replaceChildren(...[0, 1, 2, 3].map((x) => el('i', { class: x < k ? 'on' : '' }))); };
     paint();
     const pd = S.products[i];
-    return [el('section', { class: 'hero' }, el('div', {}, el('small', {}, `${MONTHS[m]}, week ${w % 4 + 1}`), left), el('div', { class: 'right' }, el('small', {}, `day ${n} of 365`), dots)),
+    return [el('section', { class: 'hero' }, el('div', {}, el('small', {}, `week ${w + 1} of 52`), left), el('div', { class: 'right' }, el('small', {}, `day ${n} of 365`), dots)),
       el('div', { class: 'tiles' }, Object.entries(WEEKLY).map(([k, [ic, t]]) => press(el('button', { type: 'button', class: 'tile' }, icon(ic), el('span', {}, t), el('i', {}, icon('tick'))), !!S[k][w], (v) => { setWeek(k, w, v); paint(); }))),
       card(head(pd.n ? 'next product' : 'next product: ' + (i + 1), side(daysTo(i))), productForm(i)),
       card(head('one good thing in ' + MONTHS[m]), field(S.months[m], 'one good thing in ' + MONTHS[m], (v) => { S.months[m] = v; save('months'); }, { placeholder: 'write it here', maxlength: 200, class: 'full' }))];
@@ -208,7 +215,7 @@ $('#login-form').addEventListener('submit', async (e) => {
     token = (await call('/login', 'POST', { user: f.username.value, pass: f.password.value })).token;
     const fresh = (await call('/state')).state;
     for (const k of dirty) if (S?.[k]) fresh[k] = S[k];
-    S = fresh; store.set('token', token); store.set('state', S); f.reset(); tab = 'now'; gate();
+    S = weeks52(fresh); store.set('token', token); store.set('state', S); f.reset(); tab = 'now'; gate();
   } catch (x) { token = null; m.textContent = x.status === 401 ? "that username or password isn't right." : x.status === 429 ? 'too many tries. wait a little and try again.' : "couldn't connect. check your internet and try again."; }
   b.disabled = false;
 });

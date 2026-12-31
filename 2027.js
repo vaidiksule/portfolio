@@ -7,12 +7,12 @@
   const hide = (e) => { e.setAttribute('aria-hidden', 'true'); return e; };
   const n = (a) => a.reduce((x, y) => x + (y ? 1 : 0), 0);
   const due = (i) => { const d = new Date(2027, 0, 14 + i * 14); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
-  const t = new Date(), now = t.getFullYear() === 2027 ? t.getMonth() * 4 + Math.min(3, Math.floor((t.getDate() - 1) / 7)) : -1;
+  const t = new Date(), now = t.getFullYear() === 2027 ? Math.min(51, Math.max(0, Math.floor(Math.round((new Date(2027, t.getMonth(), t.getDate()) - new Date(2027, 0, 4)) / 86400000) / 7))) : -1;
   const card = (title, side, ...kids) => el('section', 'card', el('div', 'head', el('h2', '', title), side ? el('span', '', side) : null), ...kids);
   const count = (items) => n(items.map((x) => x.d)) + ' of ' + items.length;
   const todo = (items) => el('ul', 'todo', items.map((x) => el('li', x.d ? 'done' : '', x.t, x.d ? el('span', 'sr', ' (done)') : null)));
-  const stat = (a, word) => el('div', 'card', el('p', '', el('b', '', String(n(a))), ' of 48'), el('span', 't', word),
-    hide(el('div', 'mat', MONTHS.map((m, i) => el('div', '', [0, 1, 2, 3].map((k) => el('i', (a[i * 4 + k] ? 'on' : '') + (i * 4 + k === now ? ' now' : ''))), el('span', '', m[0]))))));
+  const stat = (a, word) => el('div', 'card', el('p', '', el('b', '', String(n(a))), ' of 52'), el('span', 't', word),
+    hide(el('div', 'mat', ['jan', 'apr', 'jul', 'oct'].map((m, i) => [el('span', '', m), Array.from({ length: 13 }, (_, k) => i * 13 + k).map((w) => el('i', (a[w] ? 'on' : '') + (w === now ? ' now' : '')))]).flat(2))));
 
   let d;
   try { const r = await fetch('https://vaidik-goals.vaidiksule.workers.dev/public'); if (!r.ok) throw 0; d = await r.json(); } catch { box.replaceChildren(el('p', 'wait', "couldn't load my list right now. try again in a minute.")); return; }

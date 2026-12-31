@@ -1,6 +1,6 @@
 // keeps the app opening without internet. always asks for the newest version first.
 // change this number each time the app changes, so open phones update themselves.
-const VERSION = 3;
+const VERSION = 4;
 const NAME = 'my-2027';
 const FILES = ['./', './app.css', './app.js', './manifest.webmanifest', './icon-192.png', '../assets/avatar.jpg'];
 let update = false;
