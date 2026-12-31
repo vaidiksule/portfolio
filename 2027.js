@@ -4,36 +4,47 @@
   const MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
   const STEPS = ['idea', 'made', 'shown', 'used'];
   const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.flat().filter((k) => k != null)); return e; };
+  const hide = (e) => { e.setAttribute('aria-hidden', 'true'); return e; };
   const n = (a) => a.reduce((x, y) => x + (y ? 1 : 0), 0);
   const due = (i) => { const d = new Date(2027, 0, 14 + i * 14); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
-  const section = (title, side, ...kids) => el('section', '', el('div', 'head', el('h2', '', title), side ? el('span', '', side) : null), ...kids);
-  const ticks = (items) => el('ul', 'ticks', items.map((x) => { const li = el('li', x.d ? 'done' : '', x.t); if (x.d) li.append(el('span', 'sr', ' (done)')); return li; }));
-  const grid = (a) => { const g = el('div', 'weeks'); g.setAttribute('aria-hidden', 'true'); MONTHS.forEach((m, i) => g.append(el('div', '', el('span', '', m), ...[0, 1, 2, 3].map((k) => el('i', a[i * 4 + k] ? 'on' : ''))))); return g; };
+  const t = new Date(), now = t.getFullYear() === 2027 ? t.getMonth() * 4 + Math.min(3, Math.floor((t.getDate() - 1) / 7)) : -1;
+  const card = (title, side, ...kids) => el('section', 'card', el('div', 'head', el('h2', '', title), side ? el('span', '', side) : null), ...kids);
+  const count = (items) => n(items.map((x) => x.d)) + ' of ' + items.length;
+  const todo = (items) => el('ul', 'todo', items.map((x) => el('li', x.d ? 'done' : '', x.t, x.d ? el('span', 'sr', ' (done)') : null)));
+  const stat = (a, word) => el('div', 'card', el('p', '', el('b', '', String(n(a))), ' of 48'), el('span', 't', word),
+    hide(el('div', 'mat', MONTHS.map((m, i) => el('div', '', [0, 1, 2, 3].map((k) => el('i', (a[i * 4 + k] ? 'on' : '') + (i * 4 + k === now ? ' now' : ''))), el('span', '', m[0]))))));
+
   let d;
   try { const r = await fetch('https://vaidik-goals.vaidiksule.workers.dev/public'); if (!r.ok) throw 0; d = await r.json(); } catch { box.replaceChildren(el('p', 'wait', "couldn't load my list right now. try again in a minute.")); return; }
 
-  const out = [], big = (v, t) => el('div', 'card', el('b', '', v), el('span', '', t)), stats = [];
-  if (d.products) stats.push(big(n(d.products.map((p) => p.s[1])) + ' of 26', 'products made'));
-  if (d.video) stats.push(big(n(d.video) + ' of 48', 'videos up'));
-  if (d.letter) stats.push(big(n(d.letter) + ' of 48', 'letters sent'));
-  if (d.moved) stats.push(big(n(d.moved) + ' of 48', 'weeks i moved 3 times'));
+  document.getElementById('rules').replaceChildren(...d.rules.map((r) => el('li', '', hide(el('b', '', (r.match(/\d+/) || ['•'])[0])), el('span', '', r))));
+  const out = [];
+  if (d.ladder) {
+    const next = d.ladder.findIndex((x) => !x.d);
+    out.push(card('the money ladder', count(d.ladder), el('ol', 'lad', d.ladder.map((x, i) => el('li', x.d ? 'on' : i === next ? 'next' : '', el('i'), el('span', '', x.t, x.d ? el('span', 'sr', ' (done)') : null))))));
+  }
+  const stats = [];
+  if (d.video) stats.push(stat(d.video, 'videos up'), stat(d.letter, 'letters sent'));
+  if (d.moved) stats.push(stat(d.moved, 'weeks i moved 3 times'), stat(d.slept, 'weeks i slept well'));
   if (stats.length) out.push(el('div', 'stats', stats));
-  out.push(section('my rules', '', el('ul', 'ticks plain', d.rules.map((r) => el('li', '', r)))));
-  if (d.ladder) out.push(section('the money ladder', n(d.ladder.map((x) => x.d)) + ' of ' + d.ladder.length, el('ol', 'ladder', d.ladder.map((x) => el('li', x.d ? 'done' : '', x.t)))));
-  if (d.products) out.push(section('26 products', 'one every two weeks', el('div', 'prods', d.products.map((p, i) => {
-    const name = p.u && /^https:\/\//.test(p.u) && p.n ? Object.assign(el('a', 'u', p.n), { href: p.u, target: '_blank', rel: 'noopener' }) : p.n || 'coming by ' + due(i);
-    return el('div', 'card' + (p.n ? '' : ' empty'), el('span', 'no', String(i + 1)), el('h3', '', name), p.n || n(p.s) ? el('p', 'steps', STEPS.map((s, k) => el('span', p.s[k] ? 'on' : '', s))) : null);
-  }))));
-  if (d.video) out.push(section('a video and a letter every week', '4 weeks off', el('div', 'two', el('div', 'card', el('h3', '', 'videos'), grid(d.video)), el('div', 'card', el('h3', '', 'letters'), grid(d.letter)))));
-  const follow = (d.follow || []).filter((f) => f.c > 0);
-  if (follow.length) out.push(section('people who follow along', '', el('ul', 'rows', follow.map((f) => { const next = f.g.find((g) => f.c < g) || f.g[f.g.length - 1]; return el('li', 'fol', el('b', '', f.n), el('span', '', f.c.toLocaleString('en') + ' of ' + next.toLocaleString('en'))); }))));
-  const deals = (d.deals || []).filter((x) => x.t);
-  if (deals.length) out.push(section('brand deals', '', ticks(deals)));
-  if (d.moved) out.push(section('health', '', el('div', 'two', el('div', 'card', el('h3', '', 'moved 3 times'), grid(d.moved)), el('div', 'card', el('h3', '', 'slept well'), grid(d.slept)))));
-  if (d.life) out.push(section("things i'll remember", '', ticks(d.life.filter((x) => x.t))));
-  if (d.biz) out.push(section('businesses', '', el('div', 'two', d.biz.map((b) => el('div', 'card', el('h3', '', b.n), ticks(b.items.filter((x) => x.t)))))));
-  const good = (d.months || []).map((t, i) => [t, MONTHS[i]]).filter(([t]) => t);
-  if (good.length) out.push(section('one good thing each month', '', el('ul', 'rows', good.map(([t, m]) => el('li', 'good', el('span', '', m), t)))));
-  if (d.at) out.push(el('p', 'wait', 'last updated ' + new Date(d.at).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' }).toLowerCase() + '.'));
+
+  const split = [];
+  if (d.products) split.push(card('26 products', n(d.products.map((p) => p.s[1])) + ' made', el('div', 'tiles', d.products.map((p, i) => {
+    const named = p.n && p.u && /^https:\/\//.test(p.u), name = named ? Object.assign(el('a', '', p.n), { href: p.u, target: '_blank', rel: 'noopener' }) : p.n || due(i);
+    const done = STEPS.filter((_, k) => p.s[k]), b = el('b', '', name); if (p.n) b.title = p.n;
+    return el('div', 'tile' + (p.n ? '' : ' empty'), el('small', '', String(i + 1)), b, hide(el('div', 'bars', STEPS.map((_, k) => el('i', p.s[k] ? 'on' : '')))), done.length ? el('span', 'sr', done.join(', ')) : null);
+  }), el('p', 'key', 'the bars: idea, made, shown, used'))));
+  const life = (d.life || []).filter((x) => x.t);
+  if (life.length) { const c = card("things i'll remember", count(life), todo(life)); c.classList.add('goals27'); split.push(c); }
+  if (split.length) out.push(el('div', 'split', split));
+
+  const more = [], follow = (d.follow || []).filter((f) => f.c > 0), deals = (d.deals || []).filter((x) => x.t);
+  if (follow.length) more.push(card('people who follow along', '', el('ul', 'pairs', follow.map((f) => el('li', '', f.n, el('span', '', f.c.toLocaleString('en') + ' of ' + (f.g.find((g) => f.c < g) || f.g[f.g.length - 1]).toLocaleString('en')))))));
+  if (deals.length) more.push(card('brand deals', count(deals), todo(deals)));
+  for (const b of d.biz || []) { const items = b.items.filter((x) => x.t); if (items.length) more.push(card(b.n, count(items), todo(items))); }
+  const good = (d.months || []).map((x, i) => [x, MONTHS[i]]).filter(([x]) => x);
+  if (good.length) more.push(card('one good thing each month', '', el('ul', 'pairs notes', good.map(([x, m]) => el('li', '', el('span', '', m), x)))));
+  if (more.length) out.push(el('div', 'extras', more));
+  if (d.at) out.push(el('p', 'wait', 'last updated ' + new Date(d.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toLowerCase() + '.'));
   box.replaceChildren(...out);
 })();
