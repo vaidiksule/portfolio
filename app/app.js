@@ -99,7 +99,7 @@ function yearGrid(a, ai, an, b, bi, bn) {
   });
   return [el('p', { class: 'key' }, el('span', {}, icon(ai), an), el('span', {}, icon(bi), bn)), g];
 }
-const STEPS = ['made', 'shown', 'used', 'paid'];
+const STEPS = ['idea', 'made', 'shown', 'used'];
 function product(i) {
   const p = S.products[i];
   return el('section', { class: 'card prod' }, head(String(i + 1), side('by ' + day(due(i)))),

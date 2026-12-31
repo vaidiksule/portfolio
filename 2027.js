@@ -2,7 +2,7 @@
 (async () => {
   const box = document.getElementById('y27');
   const MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
-  const STEPS = ['made', 'shown', 'used', 'paid'];
+  const STEPS = ['idea', 'made', 'shown', 'used'];
   const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.flat().filter((k) => k != null)); return e; };
   const n = (a) => a.reduce((x, y) => x + (y ? 1 : 0), 0);
   const due = (i) => { const d = new Date(2027, 0, 14 + i * 14); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
@@ -13,7 +13,7 @@
   try { const r = await fetch('https://vaidik-goals.vaidiksule.workers.dev/public'); if (!r.ok) throw 0; d = await r.json(); } catch { box.replaceChildren(el('p', 'wait', "couldn't load my list right now. try again in a minute.")); return; }
 
   const out = [], big = (v, t) => el('div', 'card', el('b', '', v), el('span', '', t)), stats = [];
-  if (d.products) stats.push(big(n(d.products.map((p) => p.s[0])) + ' of 26', 'products made'));
+  if (d.products) stats.push(big(n(d.products.map((p) => p.s[1])) + ' of 26', 'products made'));
   if (d.video) stats.push(big(n(d.video) + ' of 48', 'videos up'));
   if (d.letter) stats.push(big(n(d.letter) + ' of 48', 'letters sent'));
   if (d.moved) stats.push(big(n(d.moved) + ' of 48', 'weeks i moved 3 times'));
