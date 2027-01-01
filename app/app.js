@@ -74,9 +74,9 @@ const week = () => { const d = today(); return Math.min(51, Math.max(0, Math.flo
 const WEEKS = MONTHS.map((_, m) => Array.from({ length: 52 }, (_, n) => n).filter((n) => monday(n).getMonth() === m));
 const dates = (n) => { const a = monday(n), b = new Date(2027, 0, 10 + n * 7); return (a.getMonth() === b.getMonth() ? a.getDate() : day(a)) + ' to ' + day(b); };
 // older saves had 4 weeks a month (48). move each tick to the same week of its month
-function weeks52(s) { for (const k of ['video', 'letter', 'moved', 'slept']) if (s?.[k]?.length === 48) { const a = Array(52).fill(0); s[k].forEach((x, i) => { if (x) a[WEEKS[i >> 2][i % 4]] = 1; }); s[k] = a; } return s; }
+function weeks52(s) { if (s?.products?.length > 12) s.products.length = 12; for (const k of ['video', 'letter', 'moved', 'slept']) if (s?.[k]?.length === 48) { const a = Array(52).fill(0); s[k].forEach((x, i) => { if (x) a[WEEKS[i >> 2][i % 4]] = 1; }); s[k] = a; } return s; }
 weeks52(S);
-const due = (i) => new Date(2027, 0, 14 + i * 14);
+const due = (i) => new Date(2027, i + 1, 0); // 12 products, each by the last day of its month
 const day = (d) => d.getDate() + ' ' + MONTHS[d.getMonth()];
 const sum = (a) => a.reduce((x, y) => x + (y ? 1 : 0), 0);
 const head = (t, side) => el('div', { class: 'head' }, el('h2', {}, t), side);
@@ -125,7 +125,7 @@ function yearCard() {
 
 // ---- products
 const STEPS = ['idea', 'made', 'shown', 'used'];
-const nextProduct = () => { const d = today(), t = new Date(2027, d.getMonth(), d.getDate()); for (let i = 0; i < 26; i++) if (due(i) >= t && !S.products[i].s[2]) return i; return 25; };
+const nextProduct = () => { const d = today(), t = new Date(2027, d.getMonth(), d.getDate()); for (let i = 0; i < 12; i++) if (due(i) >= t && !S.products[i].s[2]) return i; return 11; };
 const daysTo = (i) => { const d = today(), n = Math.round((due(i) - new Date(2027, d.getMonth(), d.getDate())) / 86400000); return n < 0 ? 'was due ' + day(due(i)) : n === 0 ? 'due today' : n === 1 ? 'due tomorrow' : `${n} days left`; };
 function productForm(i, after) {
   const p = S.products[i];
@@ -139,7 +139,7 @@ function productRow(i) {
   const paint = () => { name.textContent = p.n || 'product ' + (i + 1); name.className = p.n ? '' : 'none'; bars.replaceChildren(...p.s.map((x) => el('i', { class: x ? 'on' : '' }))); };
   paint();
   return el('div', { class: 'prow' + (on ? ' open' : '') },
-    el('button', { type: 'button', class: 'phead', 'aria-expanded': String(on), onclick: () => { openProduct = on ? null : i; draw(); } }, el('span', { class: 'no' }, String(i + 1)), el('span', { class: 'mid' }, name, el('small', {}, day(due(i)))), bars),
+    el('button', { type: 'button', class: 'phead', 'aria-expanded': String(on), onclick: () => { openProduct = on ? null : i; draw(); } }, el('span', { class: 'no' }, String(i + 1)), el('span', { class: 'mid' }, name, el('small', {}, 'by ' + day(due(i)))), bars),
     on && el('div', { class: 'pform' }, productForm(i, paint)));
 }
 
@@ -172,7 +172,7 @@ const PAGES = {
   }],
   year: ['my year', () => [...yearCard(),
     card(head('one good thing each month'), el('div', {}, MONTHS.map((m, i) => el('div', { class: 'month' }, el('span', {}, m), field(S.months[i], 'one good thing in ' + m, (v) => { S.months[i] = v; save('months'); }, { placeholder: i <= today().getMonth() ? 'write it here' : ' ', maxlength: 200 })))))]],
-  products: ['26 products', () => {
+  products: ['12 products', () => {
     const c = (k) => String(sum(S.products.map((p) => p.s[k])));
     return [el('div', { class: 'four' }, STEPS.map((s, k) => el('div', {}, el('b', {}, c(k)), s))), el('section', { class: 'card flush' }, S.products.map((_, i) => productRow(i)))];
   }],
@@ -182,7 +182,7 @@ const PAGES = {
     ladderCard(),
     card(head('money made so far', side('only you see this')), field(S.cash, 'money made so far', (v) => { S.cash = v; save('cash'); }, { placeholder: '$0', maxlength: 40, class: 'full' }))]],
   settings: ['settings', () => {
-    const names = { money: 'the money ladder', business: 'steps for each business', products: '26 products', content: 'videos, letters and followers', health: 'moving and sleep', life: "things i'll remember", months: 'one good thing each month' };
+    const names = { money: 'the money ladder', business: 'steps for each business', products: '12 products', content: 'videos, letters and followers', health: 'moving and sleep', life: "things i'll remember", months: 'one good thing each month' };
     const msg = el('p', { class: 'msg', role: 'status' });
     return [card(head('show on my website'), el('p', { class: 'soft' }, 'vaidik.tech/2027 shows what is switched on. the amount of money you made never shows.'),
       ...Object.entries(names).map(([k, t]) => { const i = el('input', { type: 'checkbox', role: 'switch', onchange: (e) => { S.show[k] = e.target.checked; save('show'); } }); i.checked = S.show[k]; return el('label', { class: 'switch' }, t, i); })),

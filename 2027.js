@@ -6,7 +6,6 @@
   const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.flat().filter((k) => k != null)); return e; };
   const hide = (e) => { e.setAttribute('aria-hidden', 'true'); return e; };
   const n = (a) => a.reduce((x, y) => x + (y ? 1 : 0), 0);
-  const due = (i) => { const d = new Date(2027, 0, 14 + i * 14); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
   const t = new Date(), now = t.getFullYear() === 2027 ? Math.min(51, Math.max(0, Math.floor(Math.round((new Date(2027, t.getMonth(), t.getDate()) - new Date(2027, 0, 4)) / 86400000) / 7))) : -1;
   const card = (title, side, ...kids) => el('section', 'card', el('div', 'head', el('h2', '', title), side ? el('span', '', side) : null), ...kids);
   const count = (items) => n(items.map((x) => x.d)) + ' of ' + items.length;
@@ -29,11 +28,11 @@
   if (stats.length) out.push(el('div', 'stats', stats));
 
   const split = [];
-  if (d.products) split.push(card('26 products', n(d.products.map((p) => p.s[1])) + ' made', el('div', 'tiles', d.products.map((p, i) => {
-    const named = p.n && p.u && /^https:\/\//.test(p.u), name = named ? Object.assign(el('a', '', p.n), { href: p.u, target: '_blank', rel: 'noopener' }) : p.n || due(i);
+  if (d.products) { const c = card('12 products', n(d.products.map((p) => p.s[1])) + ' made', el('div', 'tiles', d.products.slice(0, 12).map((p, i) => {
+    const named = p.n && p.u && /^https:\/\//.test(p.u), name = named ? Object.assign(el('a', '', p.n), { href: p.u, target: '_blank', rel: 'noopener' }) : p.n || 'product ' + (i + 1);
     const done = STEPS.filter((_, k) => p.s[k]), b = el('b', '', name); if (p.n) b.title = p.n;
-    return el('div', 'tile' + (p.n ? '' : ' empty'), el('small', '', String(i + 1)), b, hide(el('div', 'bars', STEPS.map((_, k) => el('i', p.s[k] ? 'on' : '')))), done.length ? el('span', 'sr', done.join(', ')) : null);
-  }), el('p', 'key', 'the bars: idea, made, shown, used'))));
+    return el('div', 'tile' + (p.n ? '' : ' empty'), el('small', '', MONTHS[i]), b, hide(el('div', 'bars', STEPS.map((_, k) => el('i', p.s[k] ? 'on' : '')))), done.length ? el('span', 'sr', done.join(', ')) : null);
+  })), el('p', 'key', 'the bars: idea, made, shown, used')); c.classList.add('products27'); split.push(c); }
   const life = (d.life || []).filter((x) => x.t);
   if (life.length) { const c = card("things i'll remember", count(life), todo(life)); c.classList.add('goals27'); split.push(c); }
   if (split.length) out.push(el('div', 'split', split));
