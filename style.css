@@ -264,6 +264,18 @@ dt { color: var(--soft); }
 .todo li::before { content: ""; position: absolute; left: 0; top: 9px; width: 16px; height: 16px; border: 1.5px solid #999; border-radius: 5px; background: #fff; }
 .todo .done { color: var(--soft); }
 .todo .done::before { border-color: var(--ink); background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19.5 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.daychart { display: flex; align-items: flex-end; gap: 7px; height: 128px; margin: 4px 0 12px; }
+.daychart div { flex: 1; min-width: 0; max-width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.daychart i { width: 100%; border-radius: 6px; background: #c6c6c6; }
+.daychart div:last-child i { background: var(--ink); }
+.daychart em, .daychart small { color: var(--soft); font-size: 12px; font-style: normal; line-height: 1.2; }
+.pairs.notes.days span { width: 50px; }
+.mem27 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.mem27 figure { margin: 0; }
+.mem27 img, .mem27 .word { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; background: #eee; }
+.mem27 .word { padding: 12px; background: var(--ink); color: #fff; font-weight: 600; text-align: center; }
+.mem27 figcaption { margin-top: 6px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.mem27 figcaption span { color: var(--soft); }
 .extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .pairs { margin: 0; padding: 0; list-style: none; font-size: 15px; }
 .pairs li { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; }

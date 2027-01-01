@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex" />
 <meta name="referrer" content="no-referrer" />
 <meta name="theme-color" content="#ffffff" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://vaidik-goals.vaidiksule.workers.dev; base-uri 'none'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://vaidik-goals.vaidiksule.workers.dev; base-uri 'none'; form-action 'self'" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="2027" />
@@ -29,7 +29,7 @@
   </form>
 </main>
 <div id="app" hidden>
-  <header><h1 id="title"></h1><span id="sync" role="status"></span><button id="gear" aria-label="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></header>
+  <header><button id="back" aria-label="back" hidden><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><h1 id="title"></h1><span id="sync" role="status"></span><button id="gear" aria-label="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></header>
   <main id="view"></main>
   <nav id="tabs" aria-label="pages"></nav>
 </div>

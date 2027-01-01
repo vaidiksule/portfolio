@@ -37,6 +37,22 @@
   if (life.length) { const c = card("things i'll remember", count(life), todo(life)); c.classList.add('goals27'); split.push(c); }
   if (split.length) out.push(el('div', 'split', split));
 
+  // from his daily tracker. each one shows only when he switched it on
+  const when = (k) => +k.slice(8) + ' ' + MONTHS[+k.slice(5, 7) - 1], daily = [];
+  const chart = (v) => { const top = Math.max(1, ...v.map((x) => x[1])); return hide(el('div', 'daychart', v.map(([l, q, t]) => { const b = el('i'); b.style.height = Math.max(3, (q / top) * 84) + 'px'; return el('div', '', el('em', '', t), b, el('small', '', l)); }))); };
+  if (d.exercise?.length) {
+    const all = {}; d.exercise.forEach((x) => x.x.forEach((y) => { (all[y.n] ||= []).push([String(+x.d.slice(8)), y.q, String(y.q)]); }));
+    const [name, hist] = Object.entries(all).sort((a, b) => b[1].length - a[1].length)[0];
+    daily.push(card('exercise', d.exercise.length + (d.exercise.length === 1 ? ' workout' : ' workouts'), hist.length > 1 ? el('p', 't', name) : null, hist.length > 1 ? chart(hist.slice(-10)) : null, el('ul', 'pairs notes days', d.exercise.slice(-4).reverse().map((x) => el('li', '', el('span', '', when(x.d)), el('div', '', x.x.map((y) => y.q + ' ' + y.n).join(', ')))))));
+  }
+  if (d.sleep?.length) daily.push(card('sleep', 'average ' + (d.sleep.reduce((a, x) => a + x.m, 0) / d.sleep.length / 60).toFixed(1) + ' hours', chart(d.sleep.slice(-10).map((x) => [String(+x.d.slice(8)), x.m, (x.m / 60).toFixed(1)]))));
+  if (d.food?.length) daily.push(card('food', 'calories a day', chart(d.food.slice(-7).map((x) => [String(+x.d.slice(8)), x.k, x.k.toLocaleString('en')])), el('p', 't', 'protein: about ' + Math.round(d.food.reduce((a, x) => a + x.p, 0) / d.food.length) + ' g a day')));
+  if (daily.length) out.push(el('div', 'extras', daily));
+  if (d.memories?.length) out.push(card('memories', '', el('div', 'mem27', d.memories.slice().reverse().flatMap((x) => (x.ph.length ? x.ph : ['']).map((id, i) => {
+    const img = id && Object.assign(document.createElement('img'), { src: 'https://vaidik-goals.vaidiksule.workers.dev/photo/' + id, alt: x.t || 'a photo from ' + when(x.d), loading: 'lazy' });
+    return el('figure', '', img || el('div', 'word', x.t), el('figcaption', '', el('span', '', when(x.d)), i ? null : ' ' + x.t));
+  })))));
+
   const more = [], follow = (d.follow || []).filter((f) => f.c > 0), deals = (d.deals || []).filter((x) => x.t);
   if (follow.length) more.push(card('people who follow along', '', el('ul', 'pairs', follow.map((f) => el('li', '', f.n, el('span', '', f.c.toLocaleString('en') + ' of ' + (f.g.find((g) => f.c < g) || f.g[f.g.length - 1]).toLocaleString('en')))))));
   if (deals.length) more.push(card('brand deals', count(deals), todo(deals)));
