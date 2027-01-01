@@ -222,6 +222,34 @@ function edit(k, fn) {
   }
 }
 const tick = (k, id, v) => edit(k, (d) => { if (v) d.c[id] = 1; else delete d.c[id]; });
+// ---- sleep. a night always belongs to the day you wake up
+const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3), clockOf = (n) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+const length = (b, w) => (mins(w) - mins(b) + 1440) % 1440;
+const sleepGoal = () => S.habits.find((h) => h.id === 'sleep')?.h || 7;
+// the date you went to bed: the evening before, unless it was after midnight
+const bedDate = (k, b, w) => plus(dateOf(k), (w ? mins(b) > mins(w) : mins(b) >= 900) ? -1 : 0);
+function setSleep(k, fn) {
+  edit(k, (d) => { const had = d.sl?.m; d.sl ||= { m: 0, b: '', w: '', f: 0 }; fn(d.sl); if (d.sl.m) { if (d.sl.m >= sleepGoal() * 60) d.c.sleep = 1; else delete d.c.sleep; } else if (had) delete d.c.sleep; });
+}
+// evening: one tap when you go to bed. morning: it asks when you woke up, with the time filled in
+function sleepCard() {
+  if (cur !== iso(today()) || !S.habits.some((h) => h.id === 'sleep' && h.on)) return null;
+  const n = new Date(), h = n.getHours(), now = clockOf(h * 60 + n.getMinutes()), night = h >= 18 || h < 6;
+  const next = plus(today(), 1), k = h >= 18 ? (next.getFullYear() === 2027 ? iso(next) : '') : iso(today()), x = k && of(k).sl;
+  const asleep = (d) => { const z = of(d).sl; return z?.b && !z.w && !z.m ? z.b : ''; }, went = asleep(iso(today()));
+  const since = went ? (n - (() => { const b = bedDate(iso(today()), went, ''); b.setHours(+went.slice(0, 2), +went.slice(3)); return b; })()) / 60000 : 0;
+  if (went && since >= 120) {
+    const t = el('input', { type: 'time', value: now, 'aria-label': 'i woke up at' });
+    return el('section', { class: 'card ask' }, el('p', {}, el('b', {}, h < 12 ? 'good morning' : 'welcome back'), el('small', {}, `you went to bed at ${clock12(went)}.`)),
+      el('div', { class: 'line when' }, el('b', {}, 'i woke up at'), t), el('button', { type: 'button', class: 'btn', onclick: () => { setSleep(iso(today()), (z) => { z.w = t.value || now; z.m = length(z.b, z.w); }); draw(); } }, 'save'));
+  }
+  if (night && k) {
+    if (x?.b && !x.w && !x.m) return el('section', { class: 'card ask' }, el('p', {}, el('b', {}, 'good night'), el('small', {}, `in bed at ${clock12(x.b)}. i'll ask when you wake up.`)), el('button', { type: 'button', class: 'btn line', onclick: () => { setSleep(k, (z) => { z.b = ''; }); draw(); } }, "i'm still awake"));
+    if (!x?.m) return el('button', { type: 'button', class: 'btn sleepy', onclick: () => { setSleep(k, (z) => { z.b = now; z.w = ''; }); draw(); } }, icon('sleep'), "i'm going to sleep");
+    return null;
+  }
+  return of(iso(today())).sl?.m || night ? null : el('button', { type: 'button', class: 'card tap', onclick: () => go('sleep') }, el('span', {}, el('b', {}, 'how did you sleep?'), el('small', {}, 'add when you went to bed and woke up')), icon('next'));
+}
 const daily = () => S.habits.filter((h) => h.on && h.t && h.p > 1), weekly = () => S.habits.filter((h) => h.on && h.t && h.p === 1);
 const hm = (m) => `${Math.floor(m / 60)} h${m % 60 ? ' ' + Math.round(m % 60) + ' min' : ''}`;
 const round = (n) => Math.round(n).toLocaleString('en');
@@ -247,7 +275,7 @@ const chooser = (label, ic, then, cls = 'btn', many = false) => el('label', { cl
 function habitRow(h, k) {
   const v = of(k), page = { exercise: 'exercise', sleep: 'sleep', food: 'food' }[h.id], w = weekOf(dateOf(k));
   const ex = v.ex.filter((x) => x.n && x.q), cal = total(v.fd, (x) => x.k);
-  const sub = h.id === 'exercise' ? (ex.length ? ex.map((x) => x.q + ' ' + x.n).join(', ') : 'tap to add what you did') : h.id === 'sleep' ? (v.sl?.m ? hm(v.sl.m) + (v.sl.m < h.h * 60 ? `, your goal is ${h.h} h` : '') : 'tap to add your hours') : h.id === 'food' && v.fd.length ? `${round(cal)} calories, ${round(total(v.fd, (x) => x.p))} g protein` : h.p === 7 ? 'every day' : `${count(h, w)} of ${h.p} this week`;
+  const sub = h.id === 'exercise' ? (ex.length ? ex.map((x) => x.q + ' ' + x.n).join(', ') : 'tap to add what you did') : h.id === 'sleep' ? (v.sl?.m ? hm(v.sl.m) + (v.sl.m < h.h * 60 ? `, your goal is ${h.h} h` : '') : v.sl?.b ? `in bed at ${clock12(v.sl.b)}` : 'tap to add your hours') : h.id === 'food' && v.fd.length ? `${round(cal)} calories, ${round(total(v.fd, (x) => x.p))} g protein` : h.p === 7 ? 'every day' : `${count(h, w)} of ${h.p} this week`;
   const on = !!v.c[h.id], ic = icon(ICON[h.id] ? h.id : 'habit');
   const box = el('button', { type: 'button', class: 'dot', 'aria-pressed': String(on), 'aria-label': h.t, onclick: () => { tick(k, h.id, !on); draw(); } }, icon('tick'));
   return el('div', { class: 'hrow' }, el('button', { type: 'button', class: 'hmain', tabindex: page ? false : '-1', onclick: () => { if (page) go(page); else { tick(k, h.id, !on); draw(); } } }, ic, el('span', {}, el('b', {}, h.t), el('small', {}, sub))), box);
@@ -347,7 +375,7 @@ const PAGES = {
   today: [() => (cur === iso(today()) ? 'today' : WORD[dateOf(cur).getDay()]), () => {
     const d = dateOf(cur), v = of(cur), list = daily(), n = list.filter((h) => v.c[h.id]).length, late = behind(), ring = el('div', { class: 'ring', 'aria-hidden': 'true' }), i = nextProduct();
     ring.style.background = `radial-gradient(#111 56%, transparent 58%), conic-gradient(#fff ${list.length ? (n / list.length) * 100 : 0}%, #4a4a4a 0)`;
-    return [dayStrip(),
+    return [dayStrip(), sleepCard(),
       el('section', { class: 'hero' }, el('div', {}, el('small', {}, `${WORD[d.getDay()]} ${day(d)}, week ${weekOf(d) + 1} of 52`), el('p', {}, n && n === list.length ? 'all done. good day.' : `${n} of ${list.length} done`)), ring),
       cur === iso(today()) && late.length > 0 && el('section', { class: 'warn' }, icon('bell'), el('div', {}, late.map(({ h, need, left }) => el('p', {}, el('b', {}, h.p === 1 ? `${h.t}: not done this week` : `${h.t}: ${h.p - need} of ${h.p} this week`), el('small', {}, h.p === 1 ? leftWord(left) + '.' : `${leftWord(left)}. do ${need} more.`))))),
       el('section', { class: 'card flush' }, list.map((h) => habitRow(h, cur)), !list.length && el('p', { class: 'soft none' }, 'no daily goals yet. add one below.'), el('button', { type: 'button', class: 'link wide', onclick: () => go('habits') }, 'change my goals')),
@@ -385,16 +413,30 @@ const PAGES = {
     onSite('exercise', 'your workouts and this chart'), el('button', { class: 'btn gap', type: 'button', onclick: () => go('today', true) }, 'done')];
   }],
   sleep: ['sleep', () => {
-    const v = of(cur).sl, h = S.habits.find((x) => x.id === 'sleep') || { h: 7 }, m = v?.m || 0;
-    const set = (fn) => { edit(cur, (d) => { d.sl ||= { m: 0, b: '', w: '', f: 0 }; fn(d.sl); d.sl.m = Math.min(1440, Math.max(0, d.sl.m)); if (d.sl.m && d.sl.m >= h.h * 60) d.c.sleep = 1; else delete d.c.sleep; }); draw(); };
-    const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3), clockSet = (key) => (e) => { const t = e.target.value; set((x) => { x[key] = t; if (x.b && x.w) x.m = (mins(x.w) - mins(x.b) + 1440) % 1440; }); };
-    const wk = daysIn(weekOf(dateOf(cur))).slice(-7), got = wk.map((k) => of(k).sl?.m || 0), some = got.filter(Boolean);
-    return [card(el('p', { class: 'q' }, `how long did you sleep${cur === iso(today()) ? ' last night' : ''}?`), el('div', { class: 'bigrow' }, el('button', { type: 'button', 'aria-label': '15 minutes less', onclick: () => set((x) => { x.m = (x.m || 435) - 15; x.b = x.w = ''; }) }, '−'), el('p', { class: 'big', 'aria-live': 'polite' }, m ? hm(m) : '–'), el('button', { type: 'button', 'aria-label': '15 minutes more', onclick: () => set((x) => { x.m = (x.m || 405) + 15; x.b = x.w = ''; }) }, '+')),
-      el('div', { class: 'two' }, el('label', {}, 'went to bed', el('input', { type: 'time', value: v?.b || '', onchange: clockSet('b') })), el('label', {}, 'woke up', el('input', { type: 'time', value: v?.w || '', onchange: clockSet('w') }))),
-      m > 0 && el('p', { class: 'soft center' }, m >= h.h * 60 ? 'ticked for ' + dayWord(cur) + '.' : `your goal is ${h.h} h, so it isn't ticked.`)),
-    card(head('how do you feel?'), pick([[1, 'tired'], [2, 'okay'], [3, 'good']], v?.f, (f) => set((x) => { x.f = f; }), 'how you feel')),
-    some.length > 0 && card(head('this week', side('average ' + hm(Math.round(total(some, (x) => x) / some.length)))), bars(wk.map((k, i) => [WORD[dateOf(k).getDay()][0], got[i], (got[i] / 60).toFixed(1).replace('.0', '')]), 'sleep this week')),
-    onSite('sleep', 'your sleep chart'), el('button', { class: 'btn gap', type: 'button', onclick: () => go('today', true) }, 'done')];
+    const k = cur, v = of(k).sl, far = (o) => plus(dateOf(k), o), name = (d) => WORD[d.getDay()].slice(0, 3) + ' ' + day(d);
+    // the boxes stay in place while the phone's time wheel is open. only the words around them change
+    const bed = el('input', { type: 'time', value: v?.b || '', 'aria-label': 'went to bed' }), up = el('input', { type: 'time', value: v?.w || '', 'aria-label': 'woke up' });
+    const bedDay = el('small', {}), upDay = el('small', {}, name(far(0))), sumUp = el('p', { class: 'big', 'aria-live': 'polite' }), note = el('div', { class: 'center soft' });
+    const week7 = el('div', {});
+    const paint = () => {
+      const x = of(k).sl, m = x?.m || 0, goal = sleepGoal(), odd = m > 840 && x.b && x.w, flipped = odd && clockOf((mins(x.w) + 720) % 1440);
+      bedDay.textContent = x?.b ? name(bedDate(k, x.b, x.w)) : 'the night before'; sumUp.textContent = m ? hm(m) : '–';
+      note.replaceChildren(...(odd ? [el('p', {}, `that's a lot of sleep. did you wake up at ${clock12(flipped)}?`), el('button', { type: 'button', class: 'btn line gapup', onclick: () => { up.value = flipped; times(); } }, `yes, ${clock12(flipped)}`)]
+        : m ? [el('p', {}, `counts for ${name(far(0))}, when you woke up.`), el('p', {}, m >= goal * 60 ? 'goal reached, ticked.' : `your goal is ${goal} h, so it isn't ticked.`)]
+          : [el('p', {}, x?.b ? 'add the time you woke up. that can wait until morning.' : 'sleep counts for the day you wake up.')]));
+      const wk = daysIn(weekOf(dateOf(k))).slice(-7), got = wk.map((d) => of(d).sl?.m || 0), some = got.filter(Boolean);
+      week7.replaceChildren(...(some.length ? [card(head('this week', side('average ' + hm(Math.round(total(some, (q) => q) / some.length)))), bars(wk.map((d, n) => [WORD[dateOf(d).getDay()][0], got[n], (got[n] / 60).toFixed(1).replace('.0', '')]), 'sleep this week'))] : []));
+    };
+    const times = () => { setSleep(k, (x) => { const had = x.b && x.w; x.b = bed.value; x.w = up.value; if (x.b && x.w) x.m = length(x.b, x.w); else if (had) x.m = 0; }); paint(); };
+    for (const b of [bed, up]) { b.addEventListener('change', times); b.addEventListener('input', times); }
+    const more = (n) => () => { setSleep(k, (x) => { x.m = Math.min(1440, Math.max(0, (x.m || 420 - n) + n)); x.b = x.w = ''; }); bed.value = up.value = ''; paint(); };
+    paint();
+    return [mover(k === iso(today()) ? 'last night' : 'the night before ' + name(far(0)), k > '2027-01-01' && (() => { cur = iso(far(-1)); draw(); }), k < iso(today()) && (() => { cur = iso(far(1)); draw(); })),
+      card(el('div', { class: 'line when' }, el('span', {}, el('b', {}, 'went to bed'), bedDay), bed), el('div', { class: 'line when' }, el('span', {}, el('b', {}, 'woke up'), upDay), up),
+        el('div', { class: 'sumup' }, sumUp, note),
+        el('div', { class: 'line hours' }, el('span', { class: 'soft' }, "or just set the hours"), el('div', { class: 'step' }, el('button', { type: 'button', 'aria-label': '15 minutes less', onclick: more(-15) }, '−'), el('button', { type: 'button', 'aria-label': '15 minutes more', onclick: more(15) }, '+')))),
+      card(head('how do you feel?'), pick([[1, 'tired'], [2, 'okay'], [3, 'good']], v?.f, (f) => { setSleep(k, (x) => { x.f = f; }); draw(); }, 'how you feel')),
+      week7, onSite('sleep', 'your sleep chart'), el('button', { class: 'btn gap', type: 'button', onclick: () => go('today', true) }, 'done')];
   }],
   journal: [() => (cur === iso(today()) ? 'my day' : day(dateOf(cur))), () => {
     const v = of(cur), set = (fn) => edit(cur, fn);
@@ -470,6 +512,7 @@ function go(t, back = false) {
 for (const [t, ic] of [['today', 'now'], ['food', 'food'], ['year', 'year'], ['memories', 'memories'], ['goals', 'goals']]) $('#tabs').append(el('button', { type: 'button', 'data-tab': t, onclick: () => { cur = iso(today()); go(t); } }, icon(ic), t));
 $('#back').addEventListener('click', () => go(tab === 'journal' && from === 'memories' ? 'memories' : tab === 'settings' && !SUB[from] ? from : 'today', true));
 // a new morning: move to the new day when the app is opened again
+setInterval(() => { if (!document.hidden && token && S && tab === 'today' && !document.activeElement?.matches('#view input')) draw(); }, 300000);
 function newDay() { const k = iso(today()); if (k !== seenDay) { if (cur === seenDay) cur = k; seenDay = k; if (S && token) { lookWeek = week(); lookMonth = today().getMonth(); draw(); } } }
 $('#gear').addEventListener('click', () => go(tab === 'settings' ? (SUB[from] ? 'today' : from) : 'settings', tab === 'settings'));
 
@@ -491,7 +534,7 @@ $('#login-form').addEventListener('submit', async (e) => {
   b.disabled = false;
 });
 addEventListener('online', () => sync(true));
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty.size) sync(); } else { newDay(); sync(true); navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty.size) sync(); } else { newDay(); if (token && S && tab === 'today') draw(); sync(true); navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {}); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
 navigator.storage?.persist?.().catch(() => {});
 // a tapped reminder opens the right page

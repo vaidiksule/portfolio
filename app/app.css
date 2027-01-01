@@ -186,7 +186,7 @@ small { color: var(--soft); font-size: 14px; }
 .line select { padding: 9px 12px; }
 .ex > b { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
 .step { flex: none; display: flex; align-items: center; gap: 4px; }
-.step button, .ib, .bigrow button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #d6d6d6; border-radius: 12px; background: #fff; font-size: 21px; }
+.step button, .ib { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #d6d6d6; border-radius: 12px; background: #fff; font-size: 21px; }
 .step b { min-width: 44px; text-align: center; }
 .ib { flex: none; border-color: transparent; background: none; color: #767676; }
 .ib svg { width: 20px; height: 20px; }
@@ -215,12 +215,7 @@ small { color: var(--soft); font-size: 14px; }
 .switch.solo { min-height: 0; padding: 0; border: 0; line-height: 1.35; }
 .switch small { display: block; }
 .card > .switch.solo + .full, .full + .switch.solo, .soft + .switch.solo { margin-top: 14px; }
-.q { text-align: center; font-weight: 600; }
-.bigrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 14px; }
 .big { font-size: 38px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; text-align: center; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.two label { margin-bottom: 6px; }
-.two input { min-height: 46px; }
 .goal { padding: 12px 14px 12px 18px; }
 .goal .gtop { display: flex; gap: 2px; align-items: center; }
 .goal .gtop input { flex: 1; font-weight: 600; }
@@ -279,5 +274,22 @@ textarea { display: block; width: 100%; line-height: 1.5; resize: vertical; }
 .mems .word { display: grid; place-items: center; padding: 14px; background: var(--ink); color: #fff; font-weight: 600; text-align: center; }
 .mems b, .mems small { display: block; overflow-wrap: anywhere; }
 .mems b { font-weight: 600; }
-@media (max-width: 350px) { .mrow { grid-template-columns: minmax(0, 1fr) repeat(7, 21px); gap: 4px; } .mrow button { width: 21px; } .big { font-size: 30px; } }
+input[type=time], input[type=date] { -webkit-appearance: none; appearance: none; min-height: 48px; background: #fff; text-align: center; }
+input[type=time]::-webkit-date-and-time-value { text-align: center; }
+.when + .when { border-top: 1px solid var(--line); }
+.when:not(.btn) { min-height: 68px; }
+.when input { flex: none; width: 138px; font-weight: 600; }
+.sumup { margin: 10px 0 14px; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: center; }
+.sumup .soft { margin-top: 6px; }
+.hours:not(.btn) { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: -4px; }
+.gapup { margin-top: 10px; }
+.mover + .card { margin-top: 4px; }
+.ask { margin: 0 0 12px; }
+.ask p b { display: block; font-weight: 600; }
+.ask .btn { margin-top: 12px; }
+.ask + .hero, .sleepy + .hero, .strip + .tap + .hero { margin-top: 12px; }
+.strip + .tap { margin-top: 0; }
+.sleepy { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border: 1px solid #d6d6d6; border-radius: 20px; background: #fff; color: var(--ink); }
+.sleepy svg { width: 21px; height: 21px; }
+@media (max-width: 350px) { .mrow { grid-template-columns: minmax(0, 1fr) repeat(7, 21px); gap: 4px; } .mrow button { width: 21px; } } 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
